@@ -1,0 +1,800 @@
+{
+  "basis_convergence_table": [
+    {
+      "P0_s": 2157968.0042171106,
+      "Q_mode": 87.82852258803419,
+      "damping_ns_inv": -1.3772277828444226,
+      "damping_over_Omega": -0.005693185540666118,
+      "damping_s_inv": -1377227782.8444226,
+      "ell": 1,
+      "f1_center": 0.003740242323243402,
+      "freq_over_Omega": 1.0000481497125275,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 5.35642275166419e-17,
+      "low_mode_re_over_Omega": -0.0010176091000882617,
+      "max_re_over_Omega": 0.013052664982843996,
+      "n_modes": 6,
+      "ortho_error": 5.995204332975845e-15,
+      "w_pump_over_losc": null
+    },
+    {
+      "P0_s": 2157968.0042171106,
+      "Q_mode": 98.70672766077669,
+      "damping_ns_inv": -2.4508113052286835,
+      "damping_over_Omega": -0.010131166143781734,
+      "damping_s_inv": -2450811305.2286835,
+      "ell": 2,
+      "f1_center": 0.003740242323243402,
+      "freq_over_Omega": 2.0000285148806896,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 9.515349876910313e-17,
+      "low_mode_re_over_Omega": -0.001017583074665576,
+      "max_re_over_Omega": 0.01330806418621755,
+      "n_modes": 6,
+      "ortho_error": 5.329070518200751e-15,
+      "w_pump_over_losc": null
+    },
+    {
+      "P0_s": 2157968.0042171106,
+      "Q_mode": 112.66859425612193,
+      "damping_ns_inv": -2.1470928545107926,
+      "damping_over_Omega": -0.00887565451847208,
+      "damping_s_inv": -2147092854.5107925,
+      "ell": 0,
+      "f1_center": 0.003740242323243402,
+      "freq_over_Omega": 2.000015035398492,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 1.0272039555790302e-16,
+      "low_mode_re_over_Omega": 1.4000461925684787e-07,
+      "max_re_over_Omega": 0.012866977067878526,
+      "n_modes": 6,
+      "ortho_error": 3.9968028886505635e-15,
+      "w_pump_over_losc": null
+    },
+    {
+      "P0_s": 2335841.919868945,
+      "Q_mode": 115.3275623278973,
+      "damping_ns_inv": -1.0488240159005722,
+      "damping_over_Omega": -0.004335629731267942,
+      "damping_s_inv": -1048824015.9005721,
+      "ell": 1,
+      "f1_center": 0.003886549830423804,
+      "freq_over_Omega": 1.0000352161269763,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 6.920734332257873e-18,
+      "low_mode_re_over_Omega": -0.0010127703308820254,
+      "max_re_over_Omega": 0.005019074553734591,
+      "n_modes": 6,
+      "ortho_error": 5.995204332975845e-15,
+      "w_pump_over_losc": 6.0
+    },
+    {
+      "P0_s": 2335841.919868945,
+      "Q_mode": 142.6774075502783,
+      "damping_ns_inv": -1.6955028615588925,
+      "damping_over_Omega": -0.007008871368866028,
+      "damping_s_inv": -1695502861.5588925,
+      "ell": 2,
+      "f1_center": 0.003886549830423804,
+      "freq_over_Omega": 2.0000151935263504,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 2.7343793069153448e-17,
+      "low_mode_re_over_Omega": -0.0010123873664106542,
+      "max_re_over_Omega": 0.007008871368866028,
+      "n_modes": 6,
+      "ortho_error": 5.329070518200751e-15,
+      "w_pump_over_losc": 6.0
+    },
+    {
+      "P0_s": 2335841.919868945,
+      "Q_mode": 187.0474166258078,
+      "damping_ns_inv": -1.2933021720303395,
+      "damping_over_Omega": -0.005346253769516766,
+      "damping_s_inv": -1293302172.0303395,
+      "ell": 0,
+      "f1_center": 0.003886549830423804,
+      "freq_over_Omega": 2.000005912428196,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 5.456598592715677e-16,
+      "low_mode_re_over_Omega": 9.198304204285014e-08,
+      "max_re_over_Omega": 0.005346253769516766,
+      "n_modes": 6,
+      "ortho_error": 3.9968028886505635e-15,
+      "w_pump_over_losc": 6.0
+    },
+    {
+      "P0_s": 2157968.0042171106,
+      "Q_mode": 87.8285231431429,
+      "damping_ns_inv": -1.3772277848596157,
+      "damping_over_Omega": -0.005693185548996524,
+      "damping_s_inv": -1377227784.8596156,
+      "ell": 1,
+      "f1_center": 0.003740242323243402,
+      "freq_over_Omega": 1.000048157496496,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 4.554224469549726e-18,
+      "low_mode_re_over_Omega": -0.0010175680535412213,
+      "max_re_over_Omega": 0.013440569655415402,
+      "n_modes": 10,
+      "ortho_error": 5.995204332975845e-15,
+      "w_pump_over_losc": null
+    },
+    {
+      "P0_s": 2157968.0042171106,
+      "Q_mode": 98.70672838271403,
+      "damping_ns_inv": -2.4508112985441852,
+      "damping_over_Omega": -0.010131166116149348,
+      "damping_s_inv": -2450811298.544185,
+      "ell": 2,
+      "f1_center": 0.003740242323243402,
+      "freq_over_Omega": 2.000028524053819,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 2.6312416147778417e-17,
+      "low_mode_re_over_Omega": -0.0010175680486763075,
+      "max_re_over_Omega": 0.013528276119842166,
+      "n_modes": 10,
+      "ortho_error": 6.661338147750939e-15,
+      "w_pump_over_losc": null
+    },
+    {
+      "P0_s": 2157968.0042171106,
+      "Q_mode": 112.66859800190667,
+      "damping_ns_inv": -2.1470928052550087,
+      "damping_over_Omega": -0.008875654314858473,
+      "damping_s_inv": -2147092805.2550087,
+      "ell": 0,
+      "f1_center": 0.003740242323243402,
+      "freq_over_Omega": 2.0000150560093553,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 2.823136684083655e-16,
+      "low_mode_re_over_Omega": 1.4040326692386043e-07,
+      "max_re_over_Omega": 0.01339612357491049,
+      "n_modes": 10,
+      "ortho_error": 3.9968028886505635e-15,
+      "w_pump_over_losc": null
+    },
+    {
+      "P0_s": 2335841.919868945,
+      "Q_mode": 115.3275642872083,
+      "damping_ns_inv": -1.0488240066553447,
+      "damping_over_Omega": -0.004335629693050012,
+      "damping_s_inv": -1048824006.6553447,
+      "ell": 1,
+      "f1_center": 0.003886549830423804,
+      "freq_over_Omega": 1.000035224301509,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 3.7070537012229064e-19,
+      "low_mode_re_over_Omega": -0.0010105081397177355,
+      "max_re_over_Omega": 0.005019074491242493,
+      "n_modes": 10,
+      "ortho_error": 5.995204332975845e-15,
+      "w_pump_over_losc": 6.0
+    },
+    {
+      "P0_s": 2335841.919868945,
+      "Q_mode": 142.67740923447786,
+      "damping_ns_inv": -1.6955028479486212,
+      "damping_over_Omega": -0.007008871312603875,
+      "damping_s_inv": -1695502847.948621,
+      "ell": 2,
+      "f1_center": 0.003886549830423804,
+      "freq_over_Omega": 2.00001520108035,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 2.576409339836586e-18,
+      "low_mode_re_over_Omega": -0.0010103381033216515,
+      "max_re_over_Omega": 0.007008871312604675,
+      "n_modes": 10,
+      "ortho_error": 6.661338147750939e-15,
+      "w_pump_over_losc": 6.0
+    },
+    {
+      "P0_s": 2335841.919868945,
+      "Q_mode": 187.04742289069722,
+      "damping_ns_inv": -1.2933021377105522,
+      "damping_over_Omega": -0.0053462536276455965,
+      "damping_s_inv": -1293302137.7105522,
+      "ell": 0,
+      "f1_center": 0.003886549830423804,
+      "freq_over_Omega": 2.0000059263423,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 1.1908882928664587e-15,
+      "low_mode_re_over_Omega": 9.213172467693928e-08,
+      "max_re_over_Omega": 0.005346253627647667,
+      "n_modes": 10,
+      "ortho_error": 3.9968028886505635e-15,
+      "w_pump_over_losc": 6.0
+    },
+    {
+      "P0_s": 2157968.004217202,
+      "Q_mode": 87.82852319524184,
+      "damping_ns_inv": -1.3772277842221397,
+      "damping_over_Omega": -0.005693185546361325,
+      "damping_s_inv": -1377227784.2221396,
+      "ell": 1,
+      "f1_center": 0.0037365938660308073,
+      "freq_over_Omega": 1.0000481576268225,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 1.0205822361696448e-18,
+      "low_mode_re_over_Omega": -0.0010175680461957874,
+      "max_re_over_Omega": 0.013450491636706708,
+      "n_modes": 14,
+      "ortho_error": 4.440892098500626e-15,
+      "w_pump_over_losc": null
+    },
+    {
+      "P0_s": 2157968.004217202,
+      "Q_mode": 98.70672838779575,
+      "damping_ns_inv": -2.45081129848846,
+      "damping_over_Omega": -0.010131166115918992,
+      "damping_s_inv": -2450811298.48846,
+      "ell": 2,
+      "f1_center": 0.0037365938660308073,
+      "freq_over_Omega": 2.000028524111311,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 2.502069151740199e-18,
+      "low_mode_re_over_Omega": -0.0010175680461957585,
+      "max_re_over_Omega": 0.013528260608423475,
+      "n_modes": 14,
+      "ortho_error": 6.5503158452884236e-15,
+      "w_pump_over_losc": null
+    },
+    {
+      "P0_s": 2157968.004217202,
+      "Q_mode": 112.668597963661,
+      "damping_ns_inv": -2.147092806256616,
+      "damping_over_Omega": -0.008875654318998918,
+      "damping_s_inv": -2147092806.2566159,
+      "ell": 0,
+      "f1_center": 0.0037365938660308073,
+      "freq_over_Omega": 2.000015056263441,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 8.429333893135689e-16,
+      "low_mode_re_over_Omega": 1.4043501875184496e-07,
+      "max_re_over_Omega": 0.013424627018099277,
+      "n_modes": 14,
+      "ortho_error": 3.3306690738754696e-15,
+      "w_pump_over_losc": null
+    },
+    {
+      "P0_s": 2335841.91986903,
+      "Q_mode": 115.32756434988774,
+      "damping_ns_inv": -1.0488240061746057,
+      "damping_over_Omega": -0.004335629691062733,
+      "damping_s_inv": -1048824006.1746057,
+      "ell": 1,
+      "f1_center": 0.003882874245876725,
+      "freq_over_Omega": 1.0000352243866424,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 1.435324164282515e-19,
+      "low_mode_re_over_Omega": -0.0010094888620883627,
+      "max_re_over_Omega": 0.005019074492346212,
+      "n_modes": 14,
+      "ortho_error": 4.440892098500626e-15,
+      "w_pump_over_losc": 6.0
+    },
+    {
+      "P0_s": 2335841.91986903,
+      "Q_mode": 142.67740923707638,
+      "damping_ns_inv": -1.6955028479812106,
+      "damping_over_Omega": -0.007008871312738593,
+      "damping_s_inv": -1695502847.9812105,
+      "ell": 2,
+      "f1_center": 0.003882874245876725,
+      "freq_over_Omega": 2.0000152011552177,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 2.508341749215342e-19,
+      "low_mode_re_over_Omega": -0.001009410706267678,
+      "max_re_over_Omega": 0.007008871312741291,
+      "n_modes": 14,
+      "ortho_error": 6.5503158452884236e-15,
+      "w_pump_over_losc": 6.0
+    },
+    {
+      "P0_s": 2335841.91986903,
+      "Q_mode": 187.04742285389864,
+      "damping_ns_inv": -1.2933021382380627,
+      "damping_over_Omega": -0.005346253629826219,
+      "damping_s_inv": -1293302138.2380626,
+      "ell": 0,
+      "f1_center": 0.003882874245876725,
+      "freq_over_Omega": 2.0000059267645907,
+      "is_stable": false,
+      "low_mode_im_over_Omega": 2.6130051112242525e-16,
+      "low_mode_re_over_Omega": 9.216088920612196e-08,
+      "max_re_over_Omega": 0.0053462536298304044,
+      "n_modes": 14,
+      "ortho_error": 3.3306690738754696e-15,
+      "w_pump_over_losc": 6.0
+    }
+  ],
+  "cavity_EG_585nm": {
+    "Gamma_abs_bare_s_inv": 5635719168.474216,
+    "Nc_ideal_2pol": 86723.01505870714,
+    "Omega_GHz": 38.50087228626228,
+    "eta_KS_eq_arb80": "[7.1027440732205520985e-5 +/- 4.87e-25]",
+    "eta_KS_exact_585": 7.102744073220552e-05,
+    "kappa_c_bonn_s_inv": 5964840690.680143,
+    "l_osc_um": 7.506431016639872,
+    "m_kg": 7.736752927814583e-36,
+    "sigma_e_over_sigma_a": 410.3427739544733,
+    "tau_reabs_bare_ps": 177.43964347867507
+  },
+  "cpp_reference": {
+    "breathing_damp_uniform_s_inv": -2147092806.2566159,
+    "dipole_damp_uniform_s_inv": -1377227784.2221396,
+    "eta_KS_exact_585": 7.102744073220552e-05,
+    "n_c_EP_2502": 101.45438527033119,
+    "omega_rel_12000_MHz": 448.4643728123453,
+    "quad_damp_uniform_s_inv": -2450811298.48846
+  },
+  "ks_spectrum_table": [
+    {
+      "Gamma_abs_s": 72626559623.33379,
+      "Q_dipole_KS_eq": 540.7952950242448,
+      "Q_dipole_KS_exact": 540.7952950242448,
+      "dlnB21_dw_s": 4.270636460459843e-15,
+      "eta_KS_eq": 0.0009245642567537207,
+      "eta_KS_exact": 0.0009245642567537207,
+      "eta_KS_noneq_corr": -3.911483174816116e-40,
+      "kappa_c_s": 1737011515.2544763,
+      "kappa_over_Gamma_abs": 0.023917028760046092,
+      "lambda_nm": 570.0,
+      "sigma_a_m2": 3.8764755274650407e-22,
+      "tau_reabs_ps": 13.769067475952909
+    },
+    {
+      "Gamma_abs_s": 29642895541.480297,
+      "Q_dipole_KS_eq": 1324.975209764388,
+      "Q_dipole_KS_exact": 1324.975209764388,
+      "dlnB21_dw_s": 7.146942587410622e-15,
+      "eta_KS_eq": 0.0003773655509289958,
+      "eta_KS_exact": 0.0003773655509289958,
+      "eta_KS_noneq_corr": -9.426714684731117e-40,
+      "kappa_c_s": 2501461965.530522,
+      "kappa_over_Gamma_abs": 0.08438655940443275,
+      "lambda_nm": 575.0,
+      "sigma_a_m2": 1.582202980916532e-22,
+      "tau_reabs_ps": 33.7348960596871
+    },
+    {
+      "Gamma_abs_s": 12394022817.611631,
+      "Q_dipole_KS_eq": 3168.9550936025576,
+      "Q_dipole_KS_exact": 3168.9550936025576,
+      "dlnB21_dw_s": 3.0660817070181705e-15,
+      "eta_KS_eq": 0.0001577807148512117,
+      "eta_KS_exact": 0.0001577807148512117,
+      "eta_KS_noneq_corr": -6.093421004993665e-40,
+      "kappa_c_s": 3769044767.253562,
+      "kappa_over_Gamma_abs": 0.30410180961566674,
+      "lambda_nm": 580.0,
+      "sigma_a_m2": 6.615365837028944e-23,
+      "tau_reabs_ps": 80.68405349222225
+    },
+    {
+      "Gamma_abs_s": 5579361976.7894745,
+      "Q_dipole_KS_eq": 7039.53281781823,
+      "Q_dipole_KS_exact": 7039.53281781823,
+      "dlnB21_dw_s": 4.026549313112448e-15,
+      "eta_KS_eq": 7.102744073220552e-05,
+      "eta_KS_exact": 7.102744073220552e-05,
+      "eta_KS_noneq_corr": -1.2664208052501418e-39,
+      "kappa_c_s": 5964840690.680143,
+      "kappa_over_Gamma_abs": 1.069090106627655,
+      "lambda_nm": 585.0,
+      "sigma_a_m2": 2.9780097355657404e-23,
+      "tau_reabs_ps": 179.23196310977278
+    },
+    {
+      "Gamma_abs_s": 2467280148.0738554,
+      "Q_dipole_KS_eq": 15918.784807942697,
+      "Q_dipole_KS_exact": 15918.784807942697,
+      "dlnB21_dw_s": 3.364259742989648e-15,
+      "eta_KS_eq": 3.140943269429237e-05,
+      "eta_KS_exact": 3.140943269429237e-05,
+      "eta_KS_noneq_corr": -1.7688604023627393e-39,
+      "kappa_c_s": 9971439893.338137,
+      "kappa_over_Gamma_abs": 4.04147048365083,
+      "lambda_nm": 590.0,
+      "sigma_a_m2": 1.3169219584422868e-23,
+      "tau_reabs_ps": 405.304602633258
+    }
+  ],
+  "max_conv_rel_diff_10_vs_14": 4.66494590603185e-10,
+  "pump_width_sweep_570nm_n14": [
+    {
+      "breathing": {
+        "Q_mode": 553.637752693454,
+        "damping_MHz": -69.54190186039455,
+        "damping_s_inv": -436944656.0025557,
+        "freq_over_Omega": 2.0000077908757063,
+        "is_stable": false,
+        "max_re_over_Omega": 0.0018062422415660692
+      },
+      "dipole": {
+        "Q_mode": 415.63863321209527,
+        "damping_MHz": -46.31609647335906,
+        "damping_s_inv": -291012616.84732187,
+        "freq_over_Omega": 1.000016773166746,
+        "is_stable": false,
+        "max_re_over_Omega": 0.0016216495384315144
+      },
+      "quadrupole": {
+        "Q_mode": 474.8005196989064,
+        "damping_MHz": -81.08894790796805,
+        "damping_s_inv": -509496886.06999564,
+        "freq_over_Omega": 2.00001051001011,
+        "is_stable": false,
+        "max_re_over_Omega": 0.0021061587203832243
+      },
+      "w_pump_over_losc": "uniform"
+    },
+    {
+      "breathing": {
+        "Q_mode": 178.54243246424116,
+        "damping_MHz": 215.64148165209647,
+        "damping_s_inv": 1354915389.134889,
+        "freq_over_Omega": 2.0000146691791265,
+        "is_stable": true,
+        "max_re_over_Omega": -0.0010149545243542388
+      },
+      "dipole": {
+        "Q_mode": 357.8599320251217,
+        "damping_MHz": 53.793980731843995,
+        "damping_s_inv": 337997549.34902394,
+        "freq_over_Omega": 1.0000142409722677,
+        "is_stable": true,
+        "max_re_over_Omega": -0.0010146085956881724
+      },
+      "quadrupole": {
+        "Q_mode": 238.23062410359347,
+        "damping_MHz": 161.6128542651514,
+        "damping_s_inv": 1015443511.370155,
+        "freq_over_Omega": 2.000013446370041,
+        "is_stable": true,
+        "max_re_over_Omega": -0.0010142859055389387
+      },
+      "w_pump_over_losc": 8.0
+    },
+    {
+      "breathing": {
+        "Q_mode": 91.93000574622411,
+        "damping_MHz": 418.8173052139122,
+        "damping_s_inv": 2631506738.5126014,
+        "freq_over_Omega": 2.000052206020855,
+        "is_stable": true,
+        "max_re_over_Omega": -0.001011029190012832
+      },
+      "dipole": {
+        "Q_mode": 150.14463301104362,
+        "damping_MHz": 128.21636099297652,
+        "damping_s_inv": 805607155.5311038,
+        "freq_over_Omega": 1.0000292109834097,
+        "is_stable": true,
+        "max_re_over_Omega": -0.0010108054261921276
+      },
+      "quadrupole": {
+        "Q_mode": 114.0381077279048,
+        "damping_MHz": 337.6220411717117,
+        "damping_s_inv": 2121341848.4700804,
+        "freq_over_Omega": 2.000047085488648,
+        "is_stable": true,
+        "max_re_over_Omega": -0.0010106052676274525
+      },
+      "w_pump_over_losc": 6.0
+    },
+    {
+      "breathing": {
+        "Q_mode": 41.79390820669524,
+        "damping_MHz": 921.3125883554665,
+        "damping_s_inv": 5788777718.474661,
+        "freq_over_Omega": 2.0002276032140935,
+        "is_stable": true,
+        "max_re_over_Omega": -0.000949636446718562
+      },
+      "dipole": {
+        "Q_mode": 59.12657480272061,
+        "damping_MHz": 325.62082647684247,
+        "damping_s_inv": 2045935992.63097,
+        "freq_over_Omega": 1.0001250886399502,
+        "is_stable": true,
+        "max_re_over_Omega": -0.001008786167603114
+      },
+      "quadrupole": {
+        "Q_mode": 48.97156491713636,
+        "damping_MHz": 786.275441949381,
+        "damping_s_inv": 4940314304.252486,
+        "freq_over_Omega": 2.000221634558313,
+        "is_stable": true,
+        "max_re_over_Omega": -0.001008759993108586
+      },
+      "w_pump_over_losc": 4.0
+    }
+  ],
+  "pump_width_sweep_n14": [
+    {
+      "breathing": {
+        "Q_mode": 112.668597963661,
+        "damping_MHz": -341.7204333927896,
+        "damping_s_inv": -2147092806.2566159,
+        "freq_over_Omega": 2.000015056263441,
+        "is_stable": false,
+        "max_re_over_Omega": 0.013424627018099277
+      },
+      "dipole": {
+        "Q_mode": 87.82852319524184,
+        "damping_MHz": -219.19260962245176,
+        "damping_s_inv": -1377227784.2221396,
+        "freq_over_Omega": 1.0000481576268225,
+        "is_stable": false,
+        "max_re_over_Omega": 0.013450491636706708
+      },
+      "quadrupole": {
+        "Q_mode": 98.70672838779575,
+        "damping_MHz": -390.058732739905,
+        "damping_s_inv": -2450811298.48846,
+        "freq_over_Omega": 2.000028524111311,
+        "is_stable": false,
+        "max_re_over_Omega": 0.013528260608423475
+      },
+      "w_pump_over_losc": "uniform"
+    },
+    {
+      "breathing": {
+        "Q_mode": 146.83894174053307,
+        "damping_MHz": -262.19903877727285,
+        "damping_s_inv": -1647445148.0019712,
+        "freq_over_Omega": 2.0000081604996525,
+        "is_stable": false,
+        "max_re_over_Omega": 0.0068102103460884154
+      },
+      "dipole": {
+        "Q_mode": 101.76068985977538,
+        "damping_MHz": -189.18114651828284,
+        "damping_s_inv": -1188660200.1990633,
+        "freq_over_Omega": 1.0000398866304563,
+        "is_stable": false,
+        "max_re_over_Omega": 0.007208535723564449
+      },
+      "quadrupole": {
+        "Q_mode": 120.20911482330061,
+        "damping_MHz": -320.28556569699185,
+        "damping_s_inv": -2012413560.489041,
+        "freq_over_Omega": 2.0000193271908455,
+        "is_stable": false,
+        "max_re_over_Omega": 0.008318917122598418
+      },
+      "w_pump_over_losc": 8.0
+    },
+    {
+      "breathing": {
+        "Q_mode": 187.04742285389864,
+        "damping_MHz": -205.83542821190542,
+        "damping_s_inv": -1293302138.2380626,
+        "freq_over_Omega": 2.0000059267645907,
+        "is_stable": false,
+        "max_re_over_Omega": 0.0053462536298304044
+      },
+      "dipole": {
+        "Q_mode": 115.32756434988774,
+        "damping_MHz": -166.92552501613307,
+        "damping_s_inv": -1048824006.1746057,
+        "freq_over_Omega": 1.0000352243866424,
+        "is_stable": false,
+        "max_re_over_Omega": 0.005019074492346212
+      },
+      "quadrupole": {
+        "Q_mode": 142.67740923707638,
+        "damping_MHz": -269.84765928259606,
+        "damping_s_inv": -1695502847.9812105,
+        "freq_over_Omega": 2.0000152011552177,
+        "is_stable": false,
+        "max_re_over_Omega": 0.007008871312741291
+      },
+      "w_pump_over_losc": 6.0
+    },
+    {
+      "breathing": {
+        "Q_mode": 570.5038655922834,
+        "damping_MHz": -67.48598700800102,
+        "damping_s_inv": -424026962.0091844,
+        "freq_over_Omega": 2.0000074894465687,
+        "is_stable": false,
+        "max_re_over_Omega": 0.0017528430656383097
+      },
+      "dipole": {
+        "Q_mode": 178.10699583901157,
+        "damping_MHz": -108.08656499526533,
+        "damping_s_inv": -679127917.0817626,
+        "freq_over_Omega": 1.0000279078733407,
+        "is_stable": false,
+        "max_re_over_Omega": 0.002807379640430441
+      },
+      "quadrupole": {
+        "Q_mode": 271.4530566556372,
+        "damping_MHz": -141.833376537636,
+        "damping_s_inv": -891165387.5289444,
+        "freq_over_Omega": 2.000012015866406,
+        "is_stable": false,
+        "max_re_over_Omega": 0.0036839003408305733
+      },
+      "w_pump_over_losc": 4.0
+    }
+  ],
+  "relaxation_osc_2502_14986_check": {
+    "n_c_EP_Q_half": 101.45438527033119,
+    "sweep": [
+      {
+        "Gamma_amp_MHz": 289.704422980194,
+        "M2_over_M": 0.0030803095263960832,
+        "P_s_inv": 4738065.381567856,
+        "Q": 0.4993044161390222,
+        "n_bar": 100.0,
+        "omega_0_MHz": 289.3013955380362,
+        "omega_osc_MHz": 0.0,
+        "underdamped": false
+      },
+      {
+        "Gamma_amp_MHz": 178.8547239743146,
+        "M2_over_M": 0.003100727107257006,
+        "P_s_inv": 4771681.928551198,
+        "Q": 0.5076301951776758,
+        "n_bar": 300.0,
+        "omega_0_MHz": 181.58411687906133,
+        "omega_osc_MHz": 31.36525489806103,
+        "underdamped": true
+      },
+      {
+        "Gamma_amp_MHz": 140.48820919145436,
+        "M2_over_M": 0.0031079373556440657,
+        "P_s_inv": 4790224.998687346,
+        "Q": 0.5802337146410558,
+        "n_bar": 1000.0,
+        "omega_0_MHz": 163.03199096485457,
+        "omega_osc_MHz": 82.71936385238088,
+        "underdamped": true
+      },
+      {
+        "Gamma_amp_MHz": 135.48738677887437,
+        "M2_over_M": 0.003108970129390603,
+        "P_s_inv": 4797118.307195374,
+        "Q": 0.6701866874619467,
+        "n_bar": 1500.0,
+        "omega_0_MHz": 181.60368587641872,
+        "omega_osc_MHz": 120.92587294591948,
+        "underdamped": true
+      },
+      {
+        "Gamma_amp_MHz": 134.0245960269025,
+        "M2_over_M": 0.0031093049184131765,
+        "P_s_inv": 4800708.822175826,
+        "Q": 0.7214360011054494,
+        "n_bar": 1790.0,
+        "omega_0_MHz": 193.38033721484362,
+        "omega_osc_MHz": 139.40359565359938,
+        "underdamped": true
+      },
+      {
+        "Gamma_amp_MHz": 133.294954695514,
+        "M2_over_M": 0.003109486773701218,
+        "P_s_inv": 4803215.3980209315,
+        "Q": 0.7572643699520443,
+        "n_bar": 2000.0,
+        "omega_0_MHz": 201.8790397705694,
+        "omega_osc_MHz": 151.61662755584564,
+        "underdamped": true
+      },
+      {
+        "Gamma_amp_MHz": 131.72034794567344,
+        "M2_over_M": 0.0031100035897508307,
+        "P_s_inv": 4814612.830992849,
+        "Q": 0.9116639905341581,
+        "n_bar": 3000.0,
+        "omega_0_MHz": 240.1693960854009,
+        "omega_osc_MHz": 200.82601612614064,
+        "underdamped": true
+      },
+      {
+        "Gamma_amp_MHz": 132.61984548917576,
+        "M2_over_M": 0.0031105205776250887,
+        "P_s_inv": 4847210.835391002,
+        "Q": 1.2572992243181016,
+        "n_bar": 6000.0,
+        "omega_0_MHz": 333.48565772545436,
+        "omega_osc_MHz": 305.98147082953574,
+        "underdamped": true
+      },
+      {
+        "Gamma_amp_MHz": 136.44443754689013,
+        "M2_over_M": 0.003110727420904888,
+        "P_s_inv": 4889930.539372157,
+        "Q": 1.5713505834695414,
+        "n_bar": 10000.0,
+        "omega_0_MHz": 428.80409310095837,
+        "omega_osc_MHz": 406.5167471613539,
+        "underdamped": true
+      },
+      {
+        "Gamma_amp_MHz": 138.63808178986733,
+        "M2_over_M": 0.0031107791360232397,
+        "P_s_inv": 4911210.624783817,
+        "Q": 1.692914152826907,
+        "n_bar": 12000.0,
+        "omega_0_MHz": 469.4047415656814,
+        "omega_osc_MHz": 448.4643728123453,
+        "underdamped": true
+      }
+    ]
+  },
+  "stability_margin": {
+    "gamma_TO_anti_passive_s_inv": 1.6666666666666667,
+    "gamma_dipole_570_wp4_s_inv": 2045935992.63097,
+    "gamma_dipole_570_wp6_s_inv": 805607155.5311038,
+    "gamma_dipole_585_uniform_s_inv": -1377227784.2221396,
+    "gamma_dipole_585_wp6_s_inv": -1048824006.1746057,
+    "margin_570_wp4_ratio": 1227561595.578582,
+    "margin_570_wp6_ratio": 483364293.3186623,
+    "note": "Spatial hole burning destabilizes weakly thermalized 585 nm (Gamma_abs/kappa_c=0.94) and strictly uniform pumps; at well-thermalized 570 nm (Gamma_abs/kappa_c=41.7) with Gaussian pump (w_p<=6 l_osc), positive collective-mode damping exceeds passive TO anti-damping by >1e8x."
+  },
+  "symbolic_proofs": {
+    "eta_KS_exact": "hbar*(dln_sTT_dw*kappa_TT - dln_se_dw*(kappa + kappa_TT) + hbar*sigma_a/k_BT)/2",
+    "uniform_relaxation_relation": "omega_rel^2 = (B12 + B21) * kappa_c * N0"
+  },
+  "theorem": "Theorem 2 \u2014 Microscopic Open-Dissipative Photon-Dye Linear Response",
+  "wavelength_sweep_n10": [
+    {
+      "Gamma_abs_GHz": 11.675632286678617,
+      "dipole_Q_uniform": 415.6386330882995,
+      "dipole_Q_wp6": 150.1446331007445,
+      "dipole_damp_uniform_MHz": -46.31609648472349,
+      "dipole_damp_wp6_MHz": 128.21636090807695,
+      "eta_KS_exact": 0.0009245642567537207,
+      "kappa_GHz": 0.27645396886029305,
+      "lambda_nm": 570.0,
+      "reabs_to_dipole_damp_ratio_uniform": -252.08584429237493
+    },
+    {
+      "Gamma_abs_GHz": 4.765468033316459,
+      "dipole_Q_uniform": 206.52673570605438,
+      "dipole_Q_wp6": 3392.7882679061345,
+      "dipole_damp_uniform_MHz": -93.21234314558815,
+      "dipole_damp_wp6_MHz": -5.674013309991826,
+      "eta_KS_exact": 0.0003773655509289958,
+      "kappa_GHz": 0.39812003677055086,
+      "lambda_nm": 575.0,
+      "reabs_to_dipole_damp_ratio_uniform": -51.124860426191475
+    },
+    {
+      "Gamma_abs_GHz": 1.992494945673365,
+      "dipole_Q_uniform": 135.10857207583678,
+      "dipole_Q_wp6": 221.61814625470876,
+      "dipole_damp_uniform_MHz": -142.48536562830333,
+      "dipole_damp_wp6_MHz": -86.86486325775255,
+      "eta_KS_exact": 0.0001577807148512117,
+      "kappa_GHz": 0.5998621054430465,
+      "lambda_nm": 580.0,
+      "reabs_to_dipole_damp_ratio_uniform": -13.983856776359183
+    },
+    {
+      "Gamma_abs_GHz": 0.8969525635404176,
+      "dipole_Q_uniform": 87.8285231431429,
+      "dipole_Q_wp6": 115.3275642872083,
+      "dipole_damp_uniform_MHz": -219.19260972390921,
+      "dipole_damp_wp6_MHz": -166.92552509264505,
+      "eta_KS_exact": 7.102744073220552e-05,
+      "kappa_GHz": 0.9493338806774199,
+      "lambda_nm": 585.0,
+      "reabs_to_dipole_damp_ratio_uniform": -4.092074840799614
+    },
+    {
+      "Gamma_abs_GHz": 0.3966462945034925,
+      "dipole_Q_uniform": 56.310417168529256,
+      "dipole_Q_wp6": 70.25818663343419,
+      "dipole_damp_uniform_MHz": -341.8927693181386,
+      "dipole_damp_wp6_MHz": -274.0127459491499,
+      "eta_KS_exact": 3.140943269429237e-05,
+      "kappa_GHz": 1.5870039487684862,
+      "lambda_nm": 590.0,
+      "reabs_to_dipole_damp_ratio_uniform": -1.160148239737719
+    }
+  ]
+}

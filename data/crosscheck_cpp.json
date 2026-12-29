@@ -1,0 +1,21 @@
+{
+  "compiler": "ISO C++17 (-O2 -Wall -Wextra -Werror)",
+  "t1_dipole_freq_over_Omega": 0.999996621086878,
+  "t1_dipole_growth_over_Omega": 1.42508907645647e-16,
+  "t1_q0_over_losc": 1.00000168946084,
+  "t1_routh_hurwitz_delta2": -3.7990999392969e+18,
+  "t2_eta_KS_exact_585": 7.10274407322055e-05,
+  "t2_n_c_EP_2502": 101.454385270331,
+  "t3_EG_FS_fh00_shift_pct": -11.7395295089124,
+  "t3_K_dip_EG_FS_d0_bulk": 105939050616213,
+  "t3_K_dip_EG_Sa_d2_bulk": 64594638267165.6,
+  "t3_K_dip_EG_Sa_d2_surf": 40604940755390.6,
+  "t3_dT0_EG_FS_d0_bulk": 15937.8357417055,
+  "t4_P0_core_ref": 1228900.67862348,
+  "t4_core_fT_200us_rk4": 0.00867662478203758,
+  "t4_core_fb_200us_rk4": 0.000133532906645218,
+  "t5_mc_5000_rmse_omega": 0.311519758107404,
+  "t5_mc_rmse_over_crlb": 1.03485280188362,
+  "t5_sigma_omega_fixed_phase": 0.196393037770942,
+  "t5_sigma_omega_full_5x5": 0.301028085869201
+}

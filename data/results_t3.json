@@ -1,0 +1,651 @@
+{
+  "P_loss_total_bonn_uW": 202.5495647503138,
+  "P_nr_condensate_EG_uW": 15.309421396170737,
+  "cpp_reference": {
+    "EG_FS_fh00_shift_pct": -11.739529508912439,
+    "EG_FS_fh10_shift_pct": -25.70601183314688,
+    "K_dip_EG_FS_d0_bulk": 105939050616213.56,
+    "K_dip_EG_Sa_d2_bulk": 64594638267165.6,
+    "K_dip_EG_Sa_d2_surf": 40604940755390.62,
+    "dT0_EG_FS_d0_bulk": 15937.835741705596
+  },
+  "dbr_thickness_sweep_EG": [
+    {
+      "contrast_fh00_pct": 8.697458751160148,
+      "contrast_fh10_pct": 22.052191522838573,
+      "d_dbr_um": 0.0,
+      "fused_silica_fh00_pct": -11.739529508912439,
+      "fused_silica_fh10_pct": -25.70601183314688,
+      "sapphire_fh00_pct": -3.042070757752291,
+      "sapphire_fh10_pct": -3.653820310308309
+    },
+    {
+      "contrast_fh00_pct": 7.035863165821588,
+      "contrast_fh10_pct": 18.258100135130206,
+      "d_dbr_um": 1.0,
+      "fused_silica_fh00_pct": -12.18618053043572,
+      "fused_silica_fh10_pct": -26.954591795822346,
+      "sapphire_fh00_pct": -5.150317364614132,
+      "sapphire_fh10_pct": -8.696491660692141
+    },
+    {
+      "contrast_fh00_pct": 5.49657073560873,
+      "contrast_fh10_pct": 14.563527419918135,
+      "d_dbr_um": 2.0,
+      "fused_silica_fh00_pct": -12.47811321280543,
+      "fused_silica_fh10_pct": -27.778202253342023,
+      "sapphire_fh00_pct": -6.981542477196701,
+      "sapphire_fh10_pct": -13.214674833423889
+    },
+    {
+      "contrast_fh00_pct": 4.226421469592458,
+      "contrast_fh10_pct": 11.395212581543245,
+      "d_dbr_um": 3.0,
+      "fused_silica_fh00_pct": -12.671443131654026,
+      "fused_silica_fh10_pct": -28.326925447182017,
+      "sapphire_fh00_pct": -8.445021662061569,
+      "sapphire_fh10_pct": -16.931712865638772
+    },
+    {
+      "contrast_fh00_pct": 3.239703122875392,
+      "contrast_fh10_pct": 8.857526504402756,
+      "d_dbr_um": 4.0,
+      "fused_silica_fh00_pct": -12.801838442101188,
+      "fused_silica_fh10_pct": -28.698485985962574,
+      "sapphire_fh00_pct": -9.562135319225796,
+      "sapphire_fh10_pct": -19.840959481559818
+    }
+  ],
+  "finite_substrate_check_EG": [
+    {
+      "K_dip_1mm": 112162345054107.12,
+      "K_dip_5mm": 112162357880093.8,
+      "K_dip_inf": 112162357972297.08,
+      "rel_diff_1mm_vs_inf": 1.1517402261029192e-07,
+      "substrate": "fused_silica"
+    },
+    {
+      "K_dip_1mm": 64594637608499.85,
+      "K_dip_5mm": 64594638262485.35,
+      "K_dip_inf": 64594638267165.6,
+      "rel_diff_1mm_vs_inf": 1.0196910574461866e-08,
+      "substrate": "sapphire"
+    }
+  ],
+  "heat_source_decomposition_note": "No un-sourced eta_out=0.70 constant is used. Bulk dye non-radiative heat (1-phi_f)*Gamma_abs*N0*E0 is separated from mirror-face cavity-loss absorption f_heat*kappa_c*N0*E0, swept explicitly over f_heat in {0.00, 0.05, 0.10, 0.30}.",
+  "solvent_substrate_matrix": [
+    {
+      "K_dip_bulk": 105939050616213.56,
+      "K_dip_surf": 82254493095677.44,
+      "K_dip_thin_limit": 107813847998197.4,
+      "dT0_bulk_K_per_mW": 15.937835741705596,
+      "dT0_surf_K_per_mW": 13.262620662321343,
+      "d_dbr_um": 0.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -11.739529508912439,
+          "wT_over_Omega": 0.470115873874927
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -18.42332646814824,
+          "wT_over_Omega": 0.5783810452874191
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -25.70601183314688,
+          "wT_over_Omega": 0.6693581494434417
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -68.71152399695279,
+          "wT_over_Omega": 0.9497910964736792
+        }
+      },
+      "solvent": "ethylene_glycol",
+      "substrate": "fused_silica",
+      "thin_limit_rel_err": 0.017696943394137923
+    },
+    {
+      "K_dip_bulk": 112162357972297.08,
+      "K_dip_surf": 88550570532515.56,
+      "K_dip_thin_limit": 118000675040825.11,
+      "dT0_bulk_K_per_mW": 16.669849965770933,
+      "dT0_surf_K_per_mW": 14.002305726181342,
+      "d_dbr_um": 2.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -12.47811321280543,
+          "wT_over_Omega": 0.4837271269227618
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -19.762637329764885,
+          "wT_over_Omega": 0.5968220531888179
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -27.778202253342023,
+          "wT_over_Omega": 0.6916655210606372
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -81.89467272605899,
+          "wT_over_Omega": 0.9834732901458731
+        }
+      },
+      "solvent": "ethylene_glycol",
+      "substrate": "fused_silica",
+      "thin_limit_rel_err": 0.05205237455840608
+    },
+    {
+      "K_dip_bulk": 28720303572911.37,
+      "K_dip_surf": 4284384644575.5923,
+      "K_dip_thin_limit": 29192034555882.61,
+      "dT0_bulk_K_per_mW": 3.4397558627871123,
+      "dT0_surf_K_per_mW": 0.6853710518593987,
+      "d_dbr_um": 0.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -3.042070757752291,
+          "wT_over_Omega": 0.24477744116958283
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -3.347461534259033,
+          "wT_over_Omega": 0.25657100540171396
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -3.653820310308309,
+          "wT_over_Omega": 0.2678457875721851
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -4.889122932728418,
+          "wT_over_Omega": 0.30885612564661097
+        }
+      },
+      "solvent": "ethylene_glycol",
+      "substrate": "sapphire",
+      "thin_limit_rel_err": 0.01642499988809899
+    },
+    {
+      "K_dip_bulk": 64594638267165.6,
+      "K_dip_surf": 40604940755390.62,
+      "K_dip_thin_limit": 70884674640379.28,
+      "dT0_bulk_K_per_mW": 7.514523649794356,
+      "dT0_surf_K_per_mW": 4.807994229121519,
+      "d_dbr_um": 2.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -6.981542477196701,
+          "wT_over_Omega": 0.3670921628254189
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -10.04410496195952,
+          "wT_over_Omega": 0.43679937590443557
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -13.214674833423889,
+          "wT_over_Omega": 0.4968206251487201
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 15.309421396170737,
+          "dipole_shift_pct": -27.266162531034265,
+          "wT_over_Omega": 0.6862790166570791
+        }
+      },
+      "solvent": "ethylene_glycol",
+      "substrate": "sapphire",
+      "thin_limit_rel_err": 0.09737706630073346
+    },
+    {
+      "K_dip_bulk": 100377116084893.97,
+      "K_dip_surf": 74239968683541.33,
+      "K_dip_thin_limit": 102055411241078.97,
+      "dT0_bulk_K_per_mW": 16.025833264704556,
+      "dT0_surf_K_per_mW": 12.851144252547366,
+      "d_dbr_um": 0.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -12.426831219761569,
+          "wT_over_Omega": 0.48279810581524385
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -22.71399346382007,
+          "wT_over_Omega": 0.6345764881942565
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -34.59974218392738,
+          "wT_over_Omega": 0.7564923183741679
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -100.0,
+          "wT_over_Omega": 1.1183263661918175
+        }
+      },
+      "solvent": "methanol",
+      "substrate": "fused_silica",
+      "thin_limit_rel_err": 0.016719898136599
+    },
+    {
+      "K_dip_bulk": 105917132899916.28,
+      "K_dip_surf": 79840672004390.02,
+      "K_dip_thin_limit": 110855011563433.08,
+      "dT0_bulk_K_per_mW": 16.724552699259487,
+      "dT0_surf_K_per_mW": 13.556767699050711,
+      "d_dbr_um": 2.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -13.16446249692238,
+          "wT_over_Omega": 0.4959424791799548
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -24.39222670891954,
+          "wT_over_Omega": 0.6544818269413277
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -37.60881319751612,
+          "wT_over_Omega": 0.7814947094752185
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -100.0,
+          "wT_over_Omega": 1.1577063779313597
+        }
+      },
+      "solvent": "methanol",
+      "substrate": "fused_silica",
+      "thin_limit_rel_err": 0.046620207027155094
+    },
+    {
+      "K_dip_bulk": 30612994068871.2,
+      "K_dip_surf": 3842852877666.9907,
+      "K_dip_thin_limit": 31078000395870.086,
+      "dT0_bulk_K_per_mW": 3.907708112601072,
+      "dT0_surf_K_per_mW": 0.6612011510314408,
+      "d_dbr_um": 0.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -3.6199692790867766,
+          "wT_over_Omega": 0.2666251447699229
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -4.076465676804997,
+          "wT_over_Omega": 0.28260848588583315
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -4.535144936253321,
+          "wT_over_Omega": 0.2977350244190025
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -6.392334643480568,
+          "wT_over_Omega": 0.3517961038018859
+        }
+      },
+      "solvent": "methanol",
+      "substrate": "sapphire",
+      "thin_limit_rel_err": 0.015189834942402058
+    },
+    {
+      "K_dip_bulk": 62006068971498.05,
+      "K_dip_surf": 35600873282396.56,
+      "K_dip_thin_limit": 67092999727074.36,
+      "dT0_bulk_K_per_mW": 7.7401406156622015,
+      "dT0_surf_K_per_mW": 4.535883642816551,
+      "d_dbr_um": 2.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -7.479160505873528,
+          "wT_over_Omega": 0.3794593864041431
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -11.98385560379821,
+          "wT_over_Omega": 0.47467444903080225
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -16.731893212057624,
+          "wT_over_Omega": 0.5537528683403659
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 10.295010346767082,
+          "dipole_shift_pct": -39.33269955941091,
+          "wT_over_Omega": 0.7949514863972076
+        }
+      },
+      "solvent": "methanol",
+      "substrate": "sapphire",
+      "thin_limit_rel_err": 0.08203923970594863
+    },
+    {
+      "K_dip_bulk": 79614027948562.64,
+      "K_dip_surf": 71407681947308.95,
+      "K_dip_thin_limit": 80593276458529.39,
+      "dT0_bulk_K_per_mW": 13.487822347436135,
+      "dT0_surf_K_per_mW": 12.489837647852351,
+      "d_dbr_um": 0.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -4.712201753237599,
+          "wT_over_Omega": 0.30335383717439657
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -6.871732725128165,
+          "wT_over_Omega": 0.36429738324342037
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -9.082543829448053,
+          "wT_over_Omega": 0.4164151970660733
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -18.523484855197037,
+          "wT_over_Omega": 0.5797911244455793
+        }
+      },
+      "solvent": "water",
+      "substrate": "fused_silica",
+      "thin_limit_rel_err": 0.012299949333042499
+    },
+    {
+      "K_dip_bulk": 84660344639850.06,
+      "K_dip_surf": 76508058809265.4,
+      "K_dip_thin_limit": 89432618997501.33,
+      "dT0_bulk_K_per_mW": 14.13019852596185,
+      "dT0_surf_K_per_mW": 13.138294622519837,
+      "d_dbr_um": 2.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -5.018761954240036,
+          "wT_over_Omega": 0.3128201431005811
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -7.342120486761495,
+          "wT_over_Omega": 0.3761006998278753
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -9.725254411467155,
+          "wT_over_Omega": 0.43017093217994984
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -19.964271029668566,
+          "wT_over_Omega": 0.599523317994192
+        }
+      },
+      "solvent": "water",
+      "substrate": "fused_silica",
+      "thin_limit_rel_err": 0.05636965426910076
+    },
+    {
+      "K_dip_bulk": 12653939680313.855,
+      "K_dip_surf": 3847073710728.3213,
+      "K_dip_thin_limit": 12854587052784.713,
+      "dT0_bulk_K_per_mW": 1.7266986103997926,
+      "dT0_surf_K_per_mW": 0.6608832047329347,
+      "d_dbr_um": 0.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -0.7340099840964287,
+          "wT_over_Omega": 0.12093933444604837
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -0.8444875778055638,
+          "wT_over_Omega": 0.12968591145226366
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -0.9550884013800331,
+          "wT_over_Omega": 0.13787874615819365
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -1.398732294861471,
+          "wT_over_Omega": 0.1666703353748366
+        }
+      },
+      "solvent": "water",
+      "substrate": "sapphire",
+      "thin_limit_rel_err": 0.015856514061230356
+    },
+    {
+      "K_dip_bulk": 43213962485412.9,
+      "K_dip_surf": 34758753221709.42,
+      "K_dip_thin_limit": 49032243306176.19,
+      "dT0_bulk_K_per_mW": 5.459202329701264,
+      "dT0_surf_K_per_mW": 4.433712704648599,
+      "d_dbr_um": 2.0,
+      "shifts_by_fheat": {
+        "0.00": {
+          "P_mir_uW": 0.0,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -2.5294797611235764,
+          "wT_over_Omega": 0.2234944483343562
+        },
+        "0.05": {
+          "P_mir_uW": 10.12747823751569,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -3.5508300453263475,
+          "wT_over_Omega": 0.2641131604169845
+        },
+        "0.10": {
+          "P_mir_uW": 20.25495647503138,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -4.583112321487725,
+          "wT_over_Omega": 0.29926869962396235
+        },
+        "0.30": {
+          "P_mir_uW": 60.76486942509414,
+          "P_nr_uW": 20.543681562190862,
+          "dipole_shift_pct": -8.829046667883066,
+          "wT_over_Omega": 0.41083540116608225
+        }
+      },
+      "solvent": "water",
+      "substrate": "sapphire",
+      "thin_limit_rel_err": 0.13463891034586983
+    }
+  ],
+  "symbolic_proofs": {
+    "arb80_G_exact_sapphire_k1e5": "[6.7786045357742410311e-7 +/- 4.32e-27]",
+    "arb80_G_thin_sapphire_k1e5": "[6.7978771810083827724e-7 +/- 4.02e-27]",
+    "dirichlet_limit_exact": "(L_0*k - 2*tanh(L_0*k/2))/(L_0**2*k**3*k_f)",
+    "thin_film_dbr_limit": "L_0*eps*(-3*k_f**2/k_s**2 + 1)/(12*k_f) + d_d*eps*(-k_d**2/k_s**2 + 1)/(2*k_d) + 1/(2*k*k_s)"
+  },
+  "theorem": "Theorem 3 \u2014 Exact 3D Multilayer Heat-Diffusion Green's Function",
+  "timescale_separation_buildup": [
+    {
+      "G_core_inf_K_m2_W": 3.3024923597023517e-06,
+      "G_pump_inf_K_m2_W": 1.3315632212981748e-05,
+      "k_core_m_inv": 133219.10209835423,
+      "k_pump_m_inv": 28571.428571428572,
+      "series": [
+        {
+          "core_buildup_frac": 0.03224478396309239,
+          "pump_buildup_frac": 0.008000693924190701,
+          "ratio_core_to_pump": 4.03024840952831,
+          "t_us": 0.5
+        },
+        {
+          "core_buildup_frac": 0.060042069936633705,
+          "pump_buildup_frac": 0.014904866858146019,
+          "ratio_core_to_pump": 4.0283533229831345,
+          "t_us": 1.0
+        },
+        {
+          "core_buildup_frac": 0.21187772568620342,
+          "pump_buildup_frac": 0.05284841334666196,
+          "ratio_core_to_pump": 4.009159637326863,
+          "t_us": 5.0
+        },
+        {
+          "core_buildup_frac": 0.4726679892995404,
+          "pump_buildup_frac": 0.12142063114580948,
+          "ratio_core_to_pump": 3.892814465211692,
+          "t_us": 20.0
+        },
+        {
+          "core_buildup_frac": 0.7079777161628877,
+          "pump_buildup_frac": 0.19682599421233973,
+          "ratio_core_to_pump": 3.5969726407128295,
+          "t_us": 50.0
+        },
+        {
+          "core_buildup_frac": 0.8761921587405175,
+          "pump_buildup_frac": 0.27924560982640007,
+          "ratio_core_to_pump": 3.1377114909173467,
+          "t_us": 100.0
+        },
+        {
+          "core_buildup_frac": 0.9747972486295227,
+          "pump_buildup_frac": 0.3905248303376851,
+          "ratio_core_to_pump": 2.496121047633821,
+          "t_us": 200.0
+        },
+        {
+          "core_buildup_frac": 1.0000036994052919,
+          "pump_buildup_frac": 0.755462234646666,
+          "ratio_core_to_pump": 1.323697801880195,
+          "t_us": 1000.0
+        }
+      ],
+      "stehfest_erf_check_rel_err": 2.227499085183382e-08,
+      "substrate": "fused_silica",
+      "tau_core_diff_us": 15.808757590889119,
+      "tau_pump_diff_us": 343.6899501811594
+    },
+    {
+      "G_core_inf_K_m2_W": 1.4232691955748668e-06,
+      "G_pump_inf_K_m2_W": 1.966690515466831e-06,
+      "k_core_m_inv": 133219.10209835423,
+      "k_pump_m_inv": 28571.428571428572,
+      "series": [
+        {
+          "core_buildup_frac": 0.07481940325904564,
+          "pump_buildup_frac": 0.05416932461087041,
+          "ratio_core_to_pump": 1.3812135151493339,
+          "t_us": 0.5
+        },
+        {
+          "core_buildup_frac": 0.13931880701121294,
+          "pump_buildup_frac": 0.10091440974177594,
+          "ratio_core_to_pump": 1.380564057875459,
+          "t_us": 1.0
+        },
+        {
+          "core_buildup_frac": 0.4875533081147834,
+          "pump_buildup_frac": 0.3548311068805831,
+          "ratio_core_to_pump": 1.3740433086630914,
+          "t_us": 5.0
+        },
+        {
+          "core_buildup_frac": 0.9099384477896292,
+          "pump_buildup_frac": 0.6857256387935252,
+          "ratio_core_to_pump": 1.3269715995898694,
+          "t_us": 20.0
+        },
+        {
+          "core_buildup_frac": 0.9967509000772956,
+          "pump_buildup_frac": 0.8237762032453356,
+          "ratio_core_to_pump": 1.2099777781277385,
+          "t_us": 50.0
+        },
+        {
+          "core_buildup_frac": 0.9999769846341899,
+          "pump_buildup_frac": 0.9010912010990317,
+          "ratio_core_to_pump": 1.1097400389822367,
+          "t_us": 100.0
+        },
+        {
+          "core_buildup_frac": 1.0000052421846628,
+          "pump_buildup_frac": 0.9617191469365021,
+          "ratio_core_to_pump": 1.0398100582380196,
+          "t_us": 200.0
+        },
+        {
+          "core_buildup_frac": 1.0000001288869047,
+          "pump_buildup_frac": 0.9999342192564591,
+          "ratio_core_to_pump": 1.0000659139663153,
+          "t_us": 1000.0
+        }
+      ],
+      "stehfest_erf_check_rel_err": 2.191617270219659e-06,
+      "substrate": "sapphire",
+      "tau_core_diff_us": 1.5681713214816773,
+      "tau_pump_diff_us": 34.092794468945236
+    }
+  ]
+}

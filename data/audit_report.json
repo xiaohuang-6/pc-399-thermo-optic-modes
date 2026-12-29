@@ -1,0 +1,278 @@
+{
+  "checked_by_calculation": [
+    {
+      "claim": "g_T prefactor power of 1/n0: exact 1/n0^3 vs printed 1/n0 (ratio = n0^2 at n0=1.46)",
+      "computed": 0.32132271854443384,
+      "flag_threshold_rel": 0.05,
+      "flagged": true,
+      "id": "AUD-01",
+      "note": "Printed g_T = -beta*m*c^2/n0 omits 1/n0^2; exact d(-hbar*kz*c/n)/dT gives -beta*m*c^2/n0^3 (factor 2.1316x).",
+      "printed": 0.684931506849315,
+      "rel_diff": 0.5308688309251266,
+      "source": "arXiv:1906.06214v1 (Eq. 1 text)"
+    },
+    {
+      "claim": "B prefactor power of 1/n0: exact 1/n0^2 vs printed 1/n0 (ratio = n0 at n0=1.46)",
+      "computed": 0.4691311690748734,
+      "flag_threshold_rel": 0.05,
+      "flagged": true,
+      "id": "AUD-02",
+      "note": "Printed B = m*c^2*Gamma/(L0*n0*cp*rho) omits 1/n0; exact E0*Gamma/(L0*Cv) gives 1/n0^2 (combined g_T*B factor n0^3=3.1121x).",
+      "printed": 0.684931506849315,
+      "rel_diff": 0.3150684931506848,
+      "source": "arXiv:1906.06214v1 (Eq. 2 text)"
+    },
+    {
+      "claim": "Dimensionless g_tilde from printed Gamma=1 s^-1 vs claimed order 1e-4",
+      "computed": 1.343048916777096e-13,
+      "flag_threshold_rel": 0.5,
+      "flagged": true,
+      "id": "AUD-03",
+      "note": "Printed Gamma=1/s yields g_tilde=1.34e-13 (9 orders too small); Gamma=1 ns^-1 yields 1.34e-4.",
+      "printed": 0.0001,
+      "rel_diff": 0.9999999986569511,
+      "source": "arXiv:1906.06214v1 (p. 3 text)"
+    },
+    {
+      "claim": "Ethylene glycol thermo-optic coeff |dn/dT| [K^-1] vs standard 589 nm value 2.6e-4",
+      "computed": 0.00026,
+      "flag_threshold_rel": 0.1,
+      "flagged": true,
+      "id": "AUD-04",
+      "note": "Printed beta=-4.68e-4/K is 1.80x larger than standard EG 589 nm -2.6e-4/K (note exact coincidence 9/5 * 2.6 = 4.68).",
+      "printed": 0.000468,
+      "rel_diff": 0.4444444444444445,
+      "source": "arXiv:1906.06214v1 (p. 3 text)"
+    },
+    {
+      "claim": "EG thermal diffusivity D0 = lambda/(cp/M*rho) vs printed D_exp=9.16e-8 m^2/s",
+      "computed": 1.0061211384394776e-07,
+      "flag_threshold_rel": 0.05,
+      "flagged": true,
+      "id": "AUD-05",
+      "note": "Using lambda=0.26 W/(m K) and molar cp=144.5 J/(mol K) gives 1.006e-7 m^2/s (9.8% above printed 9.16e-8; also unit typo W/(m kg)).",
+      "printed": 9.16e-08,
+      "rel_diff": 0.0983855223138402,
+      "source": "arXiv:1906.06214v1 (p. 3 & Fig. 2)"
+    },
+    {
+      "claim": "Inverse growth timescale 1/(1e-6 * Omega) [s] at Omega/2pi=37 GHz vs printed 1e4 s",
+      "computed": 4.301484948429604e-06,
+      "flag_threshold_rel": 0.1,
+      "flagged": true,
+      "id": "AUD-06",
+      "note": "1/(1e-6 * 2pi*37 GHz) = 4.30e-6 s (4.3 us), not 1e4 s (sign/exponent typo in Supp. text).",
+      "printed": 10000.0,
+      "rel_diff": 0.9999999995698515,
+      "source": "arXiv:1906.06214v1 (p. 9 Supp.)"
+    },
+    {
+      "claim": "Trap frequency Omega/2pi [GHz] for L0=1.5 um, R=1 m, n0=1.46 vs printed 37 GHz",
+      "computed": 37.73612893263104,
+      "flag_threshold_rel": 0.05,
+      "flagged": false,
+      "id": "AUD-07",
+      "note": "Exact paraxial formula gives 37.74 GHz (2.0% from rounded 37 GHz).",
+      "printed": 37.0,
+      "rel_diff": 0.01989537655759567,
+      "source": "arXiv:1906.06214v1 (p. 4 text)"
+    },
+    {
+      "claim": "2D HO first-order thermo-optic shift l^2 E^(1)_{(00)} = 1/(2pi)",
+      "computed": 0.15915494309189535,
+      "flag_threshold_rel": 1e-06,
+      "flagged": false,
+      "id": "AUD-08",
+      "note": "Exact SymPy Gaussian integral matches Table 1a (also verified: 10->1/(4pi), 2+->1/(4pi), 11->1/(8pi), 2-->1/(8pi)).",
+      "printed": 0.15915494309189535,
+      "rel_diff": 0.0,
+      "source": "arXiv:2203.16955v3 (Table 1a)"
+    },
+    {
+      "claim": "2D box first-order thermo-optic shift L^2 E^(1)_{(11)} = 9/4",
+      "computed": 2.25,
+      "flag_threshold_rel": 1e-06,
+      "flagged": false,
+      "id": "AUD-09",
+      "note": "Exact SymPy sine integral matches Table 1b (21=1.5000 vs 1.5, 22=1.0000 vs 1.0).",
+      "printed": 2.25,
+      "rel_diff": 0.0,
+      "source": "arXiv:2203.16955v3 (Table 1b)"
+    },
+    {
+      "claim": "Critical photon number Nc = (pi^2/3)(kBT/hbar Omega)^2 at L=2 um, R=1 m, n0=1.33 vs printed 99000",
+      "computed": 99884.27447496528,
+      "flag_threshold_rel": 0.05,
+      "flagged": false,
+      "id": "AUD-10",
+      "note": "Exact formula gives 99884 (Omega/2pi=35.87 GHz vs printed 36 GHz).",
+      "printed": 99000.0,
+      "rel_diff": 0.008932065403689671,
+      "source": "arXiv:1710.01706v1 (Eq. 2, Table I)"
+    },
+    {
+      "claim": "Implied R6G 585 nm sigma_a from alpha_in=0.63 m^-1 (1 mM, eta=0.95) vs Bonn 2.978e-23 m^2",
+      "computed": 2.0922792246390466e-23,
+      "flag_threshold_rel": 0.1,
+      "flagged": true,
+      "id": "AUD-11",
+      "note": "Implied 2.092e-23 m^2 matches Imperial Zenodo 569817 (2.016e-23 m^2, 3.8%) and is 29.7% below Bonn Zenodo 10852936 (solvent/calibration spread).",
+      "printed": 2.9780097355657404e-23,
+      "rel_diff": 0.29742364517771774,
+      "source": "arXiv:1710.01706v1 (Table I) vs Zenodo 569817"
+    },
+    {
+      "claim": "Kennard-Stepanov differential slope -(d ln B21/dw - d ln B12/dw) vs hbar/(kB*300 K)",
+      "computed": 2.5460056595263883e-14,
+      "flag_threshold_rel": 0.01,
+      "flagged": false,
+      "id": "AUD-12",
+      "note": "Local linear regression across +/-2.5 nm confirms exact T_eff = 300.00 K Kennard-Stepanov scaling.",
+      "printed": 2.5460775274192462e-14,
+      "rel_diff": 2.822690671587809e-05,
+      "source": "Zenodo 10852936 (CC-BY-4.0, 585 nm)"
+    },
+    {
+      "claim": "Molar decadic extinction coeff eps(532 nm) [M^-1 cm^-1] vs classic R6G peak 116000",
+      "computed": 115824.33434742625,
+      "flag_threshold_rel": 0.02,
+      "flagged": false,
+      "id": "AUD-13",
+      "note": "Peak cross-section 4.429e-20 m^2 corresponds to 115,820 M^-1 cm^-1 (0.16% from 116,000).",
+      "printed": 116000.0,
+      "rel_diff": 0.001514359073911629,
+      "source": "Zenodo 10852936 (CC-BY-4.0, 532 nm)"
+    },
+    {
+      "claim": "1 + max |(SymPy exact) - (Table 1a)| across (10), 2+, (11), 2- vs 1.0",
+      "computed": 1.0,
+      "flag_threshold_rel": 1e-12,
+      "flagged": false,
+      "id": "AUD-14",
+      "note": "Exact SymPy Gaussian integrals match all 4 excited harmonic-trap Table 1a entries to machine precision.",
+      "printed": 1.0,
+      "rel_diff": 0.0,
+      "source": "arXiv:2203.16955v3 (Table 1a excited modes)"
+    },
+    {
+      "claim": "Steady-state width q0/l_osc from Eq. (5) at D_exp=9.16e-8, tau=0.1 s, g_tilde=1e-4, N0=3.5e4 vs Fig. 2 (~1.25)",
+      "computed": 1.0000197703663634,
+      "flag_threshold_rel": 0.05,
+      "flagged": true,
+      "id": "AUD-15",
+      "note": "D_exp*tau/l_osc^2 = 165.9 washes out the local shift to 1.000002; reaching q0/l_osc=1.25 requires g_tilde=0.757 (or much smaller D*tau/l_osc^2).",
+      "printed": 1.25,
+      "rel_diff": 0.19998418370690932,
+      "source": "arXiv:1906.06214v1 (Eq. 5 vs Fig. 2)"
+    }
+  ],
+  "checked_by_calculation_count": 15,
+  "flagged_count": 8,
+  "manual_reading_only": [
+    {
+      "doi": "10.1088/1367-2630/ab4b06",
+      "id": "MAN-01",
+      "source": "arXiv:1906.06214v1",
+      "summary": "Card source 1 (posed): Stein, Vewinger & Pelster, NJP 21, 103044 (2019). Opened full 9-page PDF incl. Supp. Material pp. 6-9; visually inspected Figs. 2, 3, S1-S3 and Eqs. (1)-(6), (S1)-(S18). Also noted derivative typos in (S15c)/(S15f) and Eq. (S8) L_1^2/4pi^2 vs L_perp^2/2pi^2."
+    },
+    {
+      "doi": "10.1088/1367-2630/acc34c",
+      "id": "MAN-02",
+      "source": "arXiv:2203.16955v3",
+      "summary": "Card source 2 (progress): Stein & Pelster, NJP 25, 033025 (2023). Opened 15-page PDF; visually inspected Table 1 (p. 9). Short-time single-pulse perturbative Hamiltonian; does not solve open-dissipative damping."
+    },
+    {
+      "doi": "10.1088/1367-2630/acc34b",
+      "id": "MAN-03",
+      "source": "arXiv:2204.08818v3",
+      "summary": "Companion paper: Stein & Pelster, NJP 25, 033026 (2023), Exact Diagonalisation of Photon BECs with Thermo-Optic Interaction. Opened PDF."
+    },
+    {
+      "doi": "10.1088/1367-2630/aa964c",
+      "id": "MAN-04",
+      "source": "arXiv:1710.01706v1",
+      "summary": "Alaeian et al., NJP 19, 115009 (2017). Opened PDF; visually inspected Eq. (3) (correct 1/n0^3), Eqs. (4)-(7), and Table I (p. 6)."
+    },
+    {
+      "doi": "10.1038/nature09567",
+      "id": "MAN-05",
+      "source": "arXiv:1007.4088v2",
+      "summary": "Klaers, Schmitt, Vewinger & Weitz, Nature 468, 545 (2010). Opened PDF: confirms 0.5 us pulses, 8 ms repetition time, methanol 1.5 mM R6G, R > 99.997%, 532 nm pump (~70 um spot), R = 1 m."
+    },
+    {
+      "doi": "10.1103/PhysRevA.92.011602",
+      "id": "MAN-06",
+      "source": "arXiv:1410.5713v3",
+      "summary": "Schmitt et al., PRA 92, 011602 (2015). Opened PDF: thermalization times 65-415 ps vs cavity lifetimes 26-540 ps across lambda_c = 571-601 nm."
+    },
+    {
+      "doi": "10.1103/PhysRevA.91.033826",
+      "id": "MAN-07",
+      "source": "arXiv:1410.6632v2",
+      "summary": "Kirton & Keeling, PRA 91, 033826 (2015). Opened PDF; visually inspected Table I (p. 6): microscopic rovibrational master equation and KS thermalization breakdown."
+    },
+    {
+      "doi": "10.1038/nphoton.2017.139",
+      "id": "MAN-08",
+      "source": "arXiv:1707.06789v1",
+      "summary": "Dung et al., Nature Photonics 11, 565 (2017). Opened PDF: confirms 1 us pulses at 50 Hz repetition rate and blue-shift chirp from solvent dn/dT < 0 during a single pulse."
+    },
+    {
+      "doi": "10.1103/PhysRevLett.125.215301",
+      "id": "MAN-09",
+      "source": "arXiv:2006.11095v1",
+      "summary": "Gladilin & Wouters, PRL 125, 215301 (2020). Opened PDF: open-dissipative photon-condensate dynamics and KS relaxation."
+    },
+    {
+      "doi": "10.1103/922g-1fng",
+      "id": "MAN-10",
+      "source": "arXiv:2502.14986v2",
+      "summary": "2025 PRL (Schmitt et al., PRL 135, 033603): driven bath-coupled uniform ground-state ~200 MHz relaxation oscillation with EP at n_bar_c ~ 1790 (kappa=7.4(1) GHz, Gamma_down=244 MHz, M=4.4(3)e9, 600 ns pulses). Does NOT measure spatial dipole/breathing/quadrupole thermo-optic modes, confirming PC-399 challenge #551."
+    },
+    {
+      "doi": null,
+      "id": "MAN-11",
+      "source": "arXiv:2509.05062v1",
+      "summary": "2025 arXiv (Figueiredo et al.): quantum kinetic theory of photon BEC in semiconductors (distinct platform, no dye thermo-optics)."
+    },
+    {
+      "doi": "10.1140/epjs/s11734-026-02185-2",
+      "id": "MAN-12",
+      "source": "arXiv:2510.05917v2",
+      "summary": "2025/2026 EPJST (Krauss, Stein & Pelster): open-dissipative BE distribution rate equations (Sec. 3 parameters inspected visually); omits spatial thermo-optic collective modes."
+    },
+    {
+      "doi": null,
+      "id": "MAN-13",
+      "source": "arXiv:2609.05287v1",
+      "summary": "2026 arXiv (Weitz, Redmann, Panico, Kleeblank, Peters, Vewinger & Schmitt): free-energy model of grand-canonical number fluctuations (no spatial thermo-optic collective modes)."
+    },
+    {
+      "doi": "10.5281/zenodo.569817",
+      "id": "MAN-14",
+      "source": "Zenodo 569817 (CC-BY-4.0)",
+      "summary": "R. A. Nyman (2017): measured R6G/EG absorption & fluorescence CSVs inspected locally. Noted cuvette OD saturation at 2 mM / 20 mM below 565 nm; unsaturated 585 nm value 2.016e-23 m^2."
+    },
+    {
+      "doi": null,
+      "id": "MAN-15",
+      "source": "Crystran Sapphire page",
+      "summary": "Live-fetched vendor spec: k=27.21 W/(m K) @ 300 K, cp=763 J/(kg K) @ 293 K, rho=3.97 g/cc, dn/dT=13.1e-6/K @ 546 nm."
+    },
+    {
+      "doi": "10.1021/j100036a009; 10.1016/0047-2670(73)80032-2; 10.1021/ac980027p",
+      "id": "MAN-16",
+      "source": "Crossref DOIs (metadata only)",
+      "summary": "Widengren et al. 1995 (JPC 99, 13368), Dempster et al. 1973 (J. Photochem. 2, 343), Eggeling et al. 1998 (Anal. Chem. 70, 2651). Paywalled PDFs NOT opened; triplet & bleaching rates enter strictly as explicitly labeled sensitivity brackets."
+    },
+    {
+      "doi": null,
+      "id": "MAN-17",
+      "source": "Issue #551 exclusion",
+      "summary": "arXiv:2311.10485 (Nature Physics 20, 1810, 2024, dimensional crossover) was removed from PC-399 by partly upheld challenge #551 and is excluded from sources."
+    }
+  ],
+  "manual_reading_only_count": 17,
+  "problem": "PC-399",
+  "schema": "pc-audit/1"
+}
