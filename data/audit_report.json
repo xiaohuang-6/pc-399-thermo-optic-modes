@@ -56,17 +56,6 @@
       "source": "arXiv:1906.06214v1 (p. 3 & Fig. 2)"
     },
     {
-      "claim": "Inverse growth timescale 1/(1e-6 * Omega) [s] at Omega/2pi=37 GHz vs printed 1e4 s",
-      "computed": 4.301484948429604e-06,
-      "flag_threshold_rel": 0.1,
-      "flagged": true,
-      "id": "AUD-06",
-      "note": "1/(1e-6 * 2pi*37 GHz) = 4.30e-6 s (4.3 us), not 1e4 s (sign/exponent typo in Supp. text).",
-      "printed": 10000.0,
-      "rel_diff": 0.9999999995698515,
-      "source": "arXiv:1906.06214v1 (p. 9 Supp.)"
-    },
-    {
       "claim": "Trap frequency Omega/2pi [GHz] for L0=1.5 um, R=1 m, n0=1.46 vs printed 37 GHz",
       "computed": 37.73612893263104,
       "flag_threshold_rel": 0.05,
@@ -166,14 +155,14 @@
       "source": "arXiv:1906.06214v1 (Eq. 5 vs Fig. 2)"
     }
   ],
-  "checked_by_calculation_count": 15,
-  "flagged_count": 8,
+  "checked_by_calculation_count": 14,
+  "flagged_count": 7,
   "manual_reading_only": [
     {
       "doi": "10.1088/1367-2630/ab4b06",
       "id": "MAN-01",
       "source": "arXiv:1906.06214v1",
-      "summary": "Card source 1 (posed): Stein, Vewinger & Pelster, NJP 21, 103044 (2019). Opened full 9-page PDF incl. Supp. Material pp. 6-9; visually inspected Figs. 2, 3, S1-S3 and Eqs. (1)-(6), (S1)-(S18). Also noted derivative typos in (S15c)/(S15f) and Eq. (S8) L_1^2/4pi^2 vs L_perp^2/2pi^2."
+      "summary": "Card source 1 (posed): Stein, Vewinger & Pelster, NJP 21, 103044 (2019). Opened full 9-page PDF incl. Supp. Material pp. 6-9; visually inspected Figs. 2, 3, S1-S3 and Eqs. (1)-(6), (S1)-(S18). Also noted derivative typos in (S15c)/(S15f), Eq. (S8) L_1^2/4pi^2 vs L_perp^2/2pi^2, and on p. 9 the printed ~1e4 s instability time (agrees in order of magnitude with 1/Re(s)=2.96e4 s at N0=3.5e4; only the inline expression 10^-6/Omega looks garbled)."
     },
     {
       "doi": "10.1088/1367-2630/acc34c",
@@ -227,7 +216,7 @@
       "doi": "10.1103/922g-1fng",
       "id": "MAN-10",
       "source": "arXiv:2502.14986v2",
-      "summary": "2025 PRL (Schmitt et al., PRL 135, 033603): driven bath-coupled uniform ground-state ~200 MHz relaxation oscillation with EP at n_bar_c ~ 1790 (kappa=7.4(1) GHz, Gamma_down=244 MHz, M=4.4(3)e9, 600 ns pulses). Does NOT measure spatial dipole/breathing/quadrupole thermo-optic modes, confirming PC-399 challenge #551."
+      "summary": "2025 PRL (Schmitt et al., PRL 135, 033603): driven bath-coupled uniform ground-state ~200 MHz relaxation oscillation at lambda_c=570 nm (B_abs=492 Hz, B_em=23.3 kHz, kappa=7.4(1)e9 s^-1, Gamma_down=244e6 s^-1, M=4.4(3)e9, 600 ns pulses), reproducing omega_0/2pi=204.2 MHz, Gamma/2pi=111.4 MHz at n_bar=9000 and EP at n_bar_c=1666.3 (paper: ~1700 theory, ~1790 fit). Does NOT measure spatial dipole/breathing/quadrupole thermo-optic modes, confirming PC-399 challenge #551."
     },
     {
       "doi": null,
@@ -274,5 +263,15 @@
   ],
   "manual_reading_only_count": 17,
   "problem": "PC-399",
-  "schema": "pc-audit/1"
+  "schema": "pc-audit/1",
+  "withdrawn_count": 1,
+  "withdrawn_items": [
+    {
+      "dipole_instability_time_N35000_s": 29595.16552986737,
+      "id": "AUD-06",
+      "printed_timescale_s": 10000.0,
+      "reason": "Withdrawn in revision 1: the printed ~1e4 s instability timescale agrees in order of magnitude with our certified Theorem 1 dipole root Re(s)/Omega = 1.425e-16 (1/Re(s) = 2.96e4 s at N0=3.5e4). The earlier 4.30 us value evaluated 1/(1e-6 * Omega) and is not the corrected physical timescale; only the inline expression 10^{-6}/Omega printed next to ~1e4 s looks garbled.",
+      "source": "arXiv:1906.06214v1 (p. 9 Supp.)"
+    }
+  ]
 }

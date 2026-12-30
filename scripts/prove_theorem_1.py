@@ -286,8 +286,8 @@ def main() -> None:
     q0_eq5_at_1e4 = solve_svp_steady_width(3.5e4, 1.0e-4, p["D_exp"], p["tau_s"], cav["l_osc_m"]) / cav["l_osc_m"]
     u_125 = 1.25 ** 2
     gtilde_req_for_q125 = (1.0 - 1.0 / (u_125 ** 2)) * math.pi * (2.0 * u_125 + alpha_eq5_paper) ** 2 / (2.0 * 3.5e4)
-    # Timescale typo check: 1 / (1e-6 * Omega)
-    inv_growth_s = 1.0 / (1.0e-6 * 2.0 * math.pi * 37.0e9)
+    # Timescale check against Supp. p. 9 (~1e4 s): physical dipole timescale is 1/Re(s) (computed below from Arb root).
+    # Note: the inline expression 10^{-6}/Omega printed next to ~1e4 s is garbled; 1/(1e-6*Omega)=4.30 us is NOT the physical timescale.
 
     # --- 3. Certified 80-dps Arb dipole roots across diffusion & N0 ---
     arb_Omega = flint.arb(str(cav["Omega_rad_s"]))
@@ -340,6 +340,8 @@ def main() -> None:
     # Verify exact numerical check: at N0=3.5e4, D=D_exp, all three oscillatory modes shift down and grow (Re > 0)
     m35 = [r for r in modes_grid if r["D_over_Dexp"] == 1.0 and r["N0"] == 3.5e4][0]
     m35_fast = [r for r in modes_grid if r["D_over_Dexp"] == 100.0 and r["N0"] == 3.5e4][0]
+    d35_arb = [r for r in dipole_arb_table if r["D_over_Dexp"] == 1.0 and r["N0"] == 3.5e4][0]
+    dipole_inst_time_35k_s = 1.0 / d35_arb["growth_s_inv"]
     assert m35["dipole_freq_over_Omega"] < m35_fast["dipole_freq_over_Omega"] < 1.0
     assert m35["quadrupole_freq_over_Omega"] < m35_fast["quadrupole_freq_over_Omega"] < 2.0
     assert m35["breathing_freq_over_Omega"] < m35_fast["breathing_freq_over_Omega"] < 2.0
@@ -388,7 +390,8 @@ def main() -> None:
             "gtilde_paper_formula_Gamma_1e9_s": gtilde_paper_Gam1e9,
             "gtilde_exact_formula_Gamma_1e9_s": gtilde_exact_Gam1e9,
             "beta_ratio_svp_over_standard_EG": abs(p["beta"] / (-2.6e-4)),
-            "printed_growth_time_typo_check_s": inv_growth_s,
+            "dipole_instability_time_N35000_s": dipole_inst_time_35k_s,
+            "supp_p9_printed_timescale_s": 1.0e4,
             "gtilde_ref_used_for_fig3_repro": gtilde_ref,
             "alpha_eq5_Dtau_over_losc2": alpha_eq5_paper,
             "q0_eq5_at_gtilde_1e-4_N35000": q0_eq5_at_1e4,

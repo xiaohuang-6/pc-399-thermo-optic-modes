@@ -130,12 +130,8 @@ def main() -> None:
             t1["svp2019_audit"]["D0_calc_m2_s"], SVP2019["D_exp"], 0.05,
             "Using lambda=0.26 W/(m K) and molar cp=144.5 J/(mol K) gives 1.006e-7 m^2/s (9.8% above printed 9.16e-8; also unit typo W/(m kg)).",
         ),
-        make_check(
-            "AUD-06", "arXiv:1906.06214v1 (p. 9 Supp.)",
-            "Inverse growth timescale 1/(1e-6 * Omega) [s] at Omega/2pi=37 GHz vs printed 1e4 s",
-            t1["svp2019_audit"]["printed_growth_time_typo_check_s"], 1.0e4, 0.10,
-            "1/(1e-6 * 2pi*37 GHz) = 4.30e-6 s (4.3 us), not 1e4 s (sign/exponent typo in Supp. text).",
-        ),
+        # AUD-06 withdrawn in revision 1 (see withdrawn_items below): printed ~1e4 s agrees in order
+        # of magnitude with Theorem 1's dipole root 1/Re(s) = 2.96e4 s; only 10^{-6}/Omega is garbled.
         make_check(
             "AUD-07", "arXiv:1906.06214v1 (p. 4 text)",
             "Trap frequency Omega/2pi [GHz] for L0=1.5 um, R=1 m, n0=1.46 vs printed 37 GHz",
@@ -195,7 +191,7 @@ def main() -> None:
     # Note: AUD-14 has printed=0.0, so handle cleanly via additive floor 1e-30 (residual ~ 0 < 1e-12 -> unflagged).
 
     manual_reading = [
-        {"id": "MAN-01", "source": "arXiv:1906.06214v1", "doi": "10.1088/1367-2630/ab4b06", "summary": "Card source 1 (posed): Stein, Vewinger & Pelster, NJP 21, 103044 (2019). Opened full 9-page PDF incl. Supp. Material pp. 6-9; visually inspected Figs. 2, 3, S1-S3 and Eqs. (1)-(6), (S1)-(S18). Also noted derivative typos in (S15c)/(S15f) and Eq. (S8) L_1^2/4pi^2 vs L_perp^2/2pi^2."},
+        {"id": "MAN-01", "source": "arXiv:1906.06214v1", "doi": "10.1088/1367-2630/ab4b06", "summary": "Card source 1 (posed): Stein, Vewinger & Pelster, NJP 21, 103044 (2019). Opened full 9-page PDF incl. Supp. Material pp. 6-9; visually inspected Figs. 2, 3, S1-S3 and Eqs. (1)-(6), (S1)-(S18). Also noted derivative typos in (S15c)/(S15f), Eq. (S8) L_1^2/4pi^2 vs L_perp^2/2pi^2, and on p. 9 the printed ~1e4 s instability time (agrees in order of magnitude with 1/Re(s)=2.96e4 s at N0=3.5e4; only the inline expression 10^-6/Omega looks garbled)."},
         {"id": "MAN-02", "source": "arXiv:2203.16955v3", "doi": "10.1088/1367-2630/acc34c", "summary": "Card source 2 (progress): Stein & Pelster, NJP 25, 033025 (2023). Opened 15-page PDF; visually inspected Table 1 (p. 9). Short-time single-pulse perturbative Hamiltonian; does not solve open-dissipative damping."},
         {"id": "MAN-03", "source": "arXiv:2204.08818v3", "doi": "10.1088/1367-2630/acc34b", "summary": "Companion paper: Stein & Pelster, NJP 25, 033026 (2023), Exact Diagonalisation of Photon BECs with Thermo-Optic Interaction. Opened PDF."},
         {"id": "MAN-04", "source": "arXiv:1710.01706v1", "doi": "10.1088/1367-2630/aa964c", "summary": "Alaeian et al., NJP 19, 115009 (2017). Opened PDF; visually inspected Eq. (3) (correct 1/n0^3), Eqs. (4)-(7), and Table I (p. 6)."},
@@ -204,7 +200,7 @@ def main() -> None:
         {"id": "MAN-07", "source": "arXiv:1410.6632v2", "doi": "10.1103/PhysRevA.91.033826", "summary": "Kirton & Keeling, PRA 91, 033826 (2015). Opened PDF; visually inspected Table I (p. 6): microscopic rovibrational master equation and KS thermalization breakdown."},
         {"id": "MAN-08", "source": "arXiv:1707.06789v1", "doi": "10.1038/nphoton.2017.139", "summary": "Dung et al., Nature Photonics 11, 565 (2017). Opened PDF: confirms 1 us pulses at 50 Hz repetition rate and blue-shift chirp from solvent dn/dT < 0 during a single pulse."},
         {"id": "MAN-09", "source": "arXiv:2006.11095v1", "doi": "10.1103/PhysRevLett.125.215301", "summary": "Gladilin & Wouters, PRL 125, 215301 (2020). Opened PDF: open-dissipative photon-condensate dynamics and KS relaxation."},
-        {"id": "MAN-10", "source": "arXiv:2502.14986v2", "doi": "10.1103/922g-1fng", "summary": "2025 PRL (Schmitt et al., PRL 135, 033603): driven bath-coupled uniform ground-state ~200 MHz relaxation oscillation with EP at n_bar_c ~ 1790 (kappa=7.4(1) GHz, Gamma_down=244 MHz, M=4.4(3)e9, 600 ns pulses). Does NOT measure spatial dipole/breathing/quadrupole thermo-optic modes, confirming PC-399 challenge #551."},
+        {"id": "MAN-10", "source": "arXiv:2502.14986v2", "doi": "10.1103/922g-1fng", "summary": "2025 PRL (Schmitt et al., PRL 135, 033603): driven bath-coupled uniform ground-state ~200 MHz relaxation oscillation at lambda_c=570 nm (B_abs=492 Hz, B_em=23.3 kHz, kappa=7.4(1)e9 s^-1, Gamma_down=244e6 s^-1, M=4.4(3)e9, 600 ns pulses), reproducing omega_0/2pi=204.2 MHz, Gamma/2pi=111.4 MHz at n_bar=9000 and EP at n_bar_c=1666.3 (paper: ~1700 theory, ~1790 fit). Does NOT measure spatial dipole/breathing/quadrupole thermo-optic modes, confirming PC-399 challenge #551."},
         {"id": "MAN-11", "source": "arXiv:2509.05062v1", "doi": None, "summary": "2025 arXiv (Figueiredo et al.): quantum kinetic theory of photon BEC in semiconductors (distinct platform, no dye thermo-optics)."},
         {"id": "MAN-12", "source": "arXiv:2510.05917v2", "doi": "10.1140/epjs/s11734-026-02185-2", "summary": "2025/2026 EPJST (Krauss, Stein & Pelster): open-dissipative BE distribution rate equations (Sec. 3 parameters inspected visually); omits spatial thermo-optic collective modes."},
         {"id": "MAN-13", "source": "arXiv:2609.05287v1", "doi": None, "summary": "2026 arXiv (Weitz, Redmann, Panico, Kleeblank, Peters, Vewinger & Schmitt): free-energy model of grand-canonical number fluctuations (no spatial thermo-optic collective modes)."},
@@ -223,17 +219,29 @@ def main() -> None:
         "Exact SymPy Gaussian integrals match all 4 excited harmonic-trap Table 1a entries to machine precision.",
     )
 
+    withdrawn_items = [
+        {
+            "id": "AUD-06",
+            "source": "arXiv:1906.06214v1 (p. 9 Supp.)",
+            "reason": "Withdrawn in revision 1: the printed ~1e4 s instability timescale agrees in order of magnitude with our certified Theorem 1 dipole root Re(s)/Omega = 1.425e-16 (1/Re(s) = 2.96e4 s at N0=3.5e4). The earlier 4.30 us value evaluated 1/(1e-6 * Omega) and is not the corrected physical timescale; only the inline expression 10^{-6}/Omega printed next to ~1e4 s looks garbled.",
+            "dipole_instability_time_N35000_s": float(t1["svp2019_audit"]["dipole_instability_time_N35000_s"]),
+            "printed_timescale_s": 1.0e4,
+        }
+    ]
+
     out = {
         "schema": "pc-audit/1",
         "problem": "PC-399",
         "checked_by_calculation_count": len(checks),
         "manual_reading_only_count": len(manual_reading),
         "flagged_count": sum(1 for c in checks if c["flagged"]),
+        "withdrawn_count": len(withdrawn_items),
         "checked_by_calculation": checks,
         "manual_reading_only": manual_reading,
+        "withdrawn_items": withdrawn_items,
     }
     path = write_json("audit_report.json", out)
-    print(f"AUDIT OK -> {path}: {len(checks)} calc checks ({out['flagged_count']} flagged), {len(manual_reading)} manual")
+    print(f"AUDIT OK -> {path}: {len(checks)} calc checks ({out['flagged_count']} flagged), {len(manual_reading)} manual, {len(withdrawn_items)} withdrawn")
     for c in checks:
         tag = "FLAG" if c["flagged"] else "OK  "
         print(f"  [{tag}] {c['id']}: comp={c['computed']:.4e} vs pr={c['printed']:.4e} (rel={c['rel_diff']:.3e})")

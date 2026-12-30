@@ -274,23 +274,26 @@ int main() {
     const double sig_a_585 = 2.9780097355657404e-23, dlnB21_585 = 4.026549313112448e-15, kap_585 = 5964840690.680143;
     const double Gamma_abs_585 = (C_LIGHT / n0_eg) * (conc_mM * N_AVO) * sig_a_585 * 0.99;
     const double eta_KS_585 = 0.5 * HBAR * (Gamma_abs_585 / (K_BOLTZ * 300.0) - kap_585 * dlnB21_585);
-    // 2502.14986 exceptional point bisection
-    const double B12 = 37.78, B21 = 15502.75, M_mol = 4.4e9, kap25 = 2.0 * PI * 7.4e9, gd25 = 2.0 * PI * 244.0e6;
-    auto Q_at = [&](double nb) {
-        double M2 = (B12 * M_mol + kap25) * nb / ((B12 + B21) * nb + B21);
+    // 2502.14986v2 (570 nm, rates in s^-1): exceptional point bisection + n_bar = 9000 check
+    const double B12_570 = 491.78, B21_570 = 23332.86, M_mol = 4.4e9, kap25 = 7.4e9, gd25 = 244.0e6;
+    auto metrics_2502 = [&](double nb) {
+        double M2 = (B12_570 * M_mol + kap25) * nb / ((B12_570 + B21_570) * nb + B21_570);
         double M1 = M_mol - M2;
         double P = (gd25 * M2 + kap25 * nb) / M1;
-        double j00 = B21 * M2 - B12 * M1 - kap25;
-        double j01 = (B12 + B21) * nb + B21;
-        double j10 = -(B21 * M2 - B12 * M1);
-        double j11 = -(P + gd25 + (B12 + B21) * nb);
+        double j00 = B21_570 * M2 - B12_570 * M1 - kap25;
+        double j01 = (B12_570 + B21_570) * nb + B21_570;
+        double j10 = -(B21_570 * M2 - B12_570 * M1);
+        double j11 = -(P + gd25 + (B12_570 + B21_570) * nb);
         double tr = j00 + j11;
         double det = j00 * j11 - j01 * j10;
-        return std::sqrt(det) / (-tr);
+        double om0 = std::sqrt(det);
+        double gam_full = -tr;
+        return std::array<double, 3>{om0 / (2.0 * PI * 1.0e6), gam_full / (2.0 * PI * 1.0e6), om0 / gam_full};
     };
     double nlo = 100.0, nhi = 12000.0;
-    for (int i = 0; i < 80; ++i) { double mid = 0.5 * (nlo + nhi); if (Q_at(mid) < 0.5) nlo = mid; else nhi = mid; }
+    for (int i = 0; i < 80; ++i) { double mid = 0.5 * (nlo + nhi); if (metrics_2502(mid)[2] < 0.5) nlo = mid; else nhi = mid; }
     double n_c_ep = 0.5 * (nlo + nhi);
+    auto m9000 = metrics_2502(9000.0);
 
     // --- T3 ---
     auto [dT0_fs0, Kdip_fs0] = static_lens_integrals(L0, 0.252, 0.0, 1.2, 1.38, l_osc_eg, false);
@@ -306,6 +309,7 @@ int main() {
     // (Confirms exact sign & order of T1 buildup/survival using independent RK4 integrator)
     double tauT = 5.0e-6, kT = 1.0 / tauT, kisc = 3.5e5, sigTT = 1.0e-21, phi_b = 1.0e-6;
     double c_n = C_LIGHT / n0_eg, rho_d = conc_mM * N_AVO;
+    const double B12 = 37.78, B21 = 15502.75;
     double sig_e_585 = sig_a_585 * (B21 / B12);
     double G_abs = c_n * rho_d * sig_a_585, G_em = c_n * rho_d * sig_e_585, G_tot = G_abs + G_em;
     double f1_th = (G_abs + kap_585) / G_tot;
@@ -339,6 +343,8 @@ int main() {
     std::cout << "  \"t1_routh_hurwitz_delta2\": " << dr.delta2 << ",\n";
     std::cout << "  \"t2_eta_KS_exact_585\": " << eta_KS_585 << ",\n";
     std::cout << "  \"t2_n_c_EP_2502\": " << n_c_ep << ",\n";
+    std::cout << "  \"t2_omega_0_9000_MHz\": " << m9000[0] << ",\n";
+    std::cout << "  \"t2_Gamma_full_9000_MHz\": " << m9000[1] << ",\n";
     std::cout << "  \"t3_dT0_EG_FS_d0_bulk\": " << dT0_fs0 << ",\n";
     std::cout << "  \"t3_K_dip_EG_FS_d0_bulk\": " << Kdip_fs0 << ",\n";
     std::cout << "  \"t3_K_dip_EG_Sa_d2_bulk\": " << Kdip_sa2b << ",\n";

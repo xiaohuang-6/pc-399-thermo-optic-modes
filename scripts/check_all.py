@@ -96,7 +96,7 @@ def validate_data(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc
     assert a1["gtilde_paper_formula_Gamma_1_s"] < 1.0e-12
     assert 1.0e-5 < a1["gtilde_exact_formula_Gamma_1e9_s"] < 1.0e-3
     assert 1.79 < a1["beta_ratio_svp_over_standard_EG"] < 1.81
-    assert a1["printed_growth_time_typo_check_s"] < 1.0e-5
+    assert 1.0e4 < a1["dipole_instability_time_N35000_s"] < 5.0e4
     for row in d1["dipole_arb_80dps"]:
         if row["N0"] > 0:
             gm, gr = arb_mid_rad(row["growth_over_Omega_arb"])
@@ -125,7 +125,9 @@ def validate_data(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc
             assert row[mode]["damping_s_inv"] > 0.0
     assert d2["stability_margin"]["margin_570_wp6_ratio"] > 1.0e7
     ep = d2["relaxation_osc_2502_14986_check"]["n_c_EP_Q_half"]
-    assert ep is not None and 50.0 < ep < 5000.0
+    assert ep is not None and 1500.0 < ep < 1900.0
+    assert 200.0 < d2["cpp_reference"]["omega_0_9000_MHz"] < 208.0
+    assert 108.0 < d2["cpp_reference"]["Gamma_full_9000_MHz"] < 115.0
 
     # --- T3: Exact 3D Multilayer Heat-Diffusion Green's Function ---
     assert len(d3["solvent_substrate_matrix"]) == 12  # 3 solvents x 2 substrates x 2 d_DBR
@@ -175,6 +177,8 @@ def validate_data(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc
     assert da["manual_reading_only_count"] == len(da["manual_reading_only"]) >= 15
     assert da["flagged_count"] == sum(1 for x in da["checked_by_calculation"] if x["flagged"])
     assert da["flagged_count"] >= 5  # catches real SVP2019 discrepancies!
+    assert all(item["id"] != "AUD-06" for item in da["checked_by_calculation"])
+    assert any(w["id"] == "AUD-06" for w in da.get("withdrawn_items", []))
     for item in da["checked_by_calculation"]:
         assert "verified" not in item and "confirmed" not in item
         assert isinstance(item["computed"], (int, float)) and isinstance(item["printed"], (int, float))
@@ -200,6 +204,8 @@ def validate_data(d1: dict, d2: dict, d3: dict, d4: dict, d5: dict, da: dict, dc
     r_t2 = max(
         rdiff(dc["t2_eta_KS_exact_585"], d2["cpp_reference"]["eta_KS_exact_585"]),
         rdiff(dc["t2_n_c_EP_2502"], d2["cpp_reference"]["n_c_EP_2502"]),
+        rdiff(dc["t2_omega_0_9000_MHz"], d2["cpp_reference"]["omega_0_9000_MHz"]),
+        rdiff(dc["t2_Gamma_full_9000_MHz"], d2["cpp_reference"]["Gamma_full_9000_MHz"]),
     )
     assert r_t2 < 1.0e-10, f"T2 C++ mismatch: {r_t2}"
 

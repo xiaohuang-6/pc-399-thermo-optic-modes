@@ -409,6 +409,7 @@
     "alpha_eq5_Dtau_over_losc2": 165.8600148890443,
     "beta_ratio_svp_over_standard_EG": 1.8,
     "cp_specific_J_kgK": 2328.0917703164273,
+    "dipole_instability_time_N35000_s": 29595.16552986737,
     "gtilde_exact_formula_Gamma_1e9_s": 4.315521290769736e-05,
     "gtilde_paper_formula_Gamma_1_s": 1.343048916777096e-13,
     "gtilde_paper_formula_Gamma_1e9_s": 0.0001343048916777096,
@@ -419,8 +420,8 @@
     "n0_cube_factor_in_gTB": 3.1121359999999996,
     "n0_factor_in_B": 1.46,
     "n0_sq_factor_in_gT": 2.1315999999999997,
-    "printed_growth_time_typo_check_s": 4.301484948429604e-06,
     "q0_eq5_at_gtilde_1e-4_N35000": 1.0000197703663634,
+    "supp_p9_printed_timescale_s": 10000.0,
     "tau_perp_dirichlet_2mm_s": 0.20264236728467555,
     "tau_perp_eqS8_2mm_s": 0.10132118364233778
   },

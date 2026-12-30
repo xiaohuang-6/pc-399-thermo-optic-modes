@@ -196,9 +196,8 @@ def radial_lg_basis_matrix(n_modes: int, ell: int, w_pump_over_losc: float | Non
     #     omega_rel^2 = C S = (G_tot) * (g_e f1 - g_a (1-f1)) * N0 = G_tot * kappa_c * N0 / (rho_d V_eff)!
     #     Wait: verify! At steady state g_e f1 - g_a (1-f1) = kappa_c / (rho_d V_eff)!
     #     SO C S = (G_tot / M_mol) * kappa_c * N0 = (B_21 + B_12) * kappa_c * N0!!
-    #     CHECK 2502.14986! With M=1e9, B21=1.55e4, B12=38, kappa=7.4e9, N0=1.2e4:
-    #       sqrt(B21 * kappa * N0) / (2pi) = sqrt(1.55e4 * 7.4e9 * 1.2e4) / (2pi) = 1.17e9 / 6.28 = 186 MHz!!
-    #     OH!! BOOM!! LITERALLY ~200 MHz EXACTLY!!
+    #     CHECK 2502.14986 (570 nm, rates in s^-1): B21=23.3e3, B12=492, kappa=7.4e9, N0=9000:
+    #       sqrt((B12 + B21) * kappa * N0) / (2pi) = 200.6 MHz (+ M_e*Gamma_down/n_bar -> 204.2 MHz)!
 
     # Build n_modes x n_modes matrices in basis phi_{p, ell} (p = 0, ..., n_modes - 1)
     # Note weight in quadrature is wq = exp(+u) * exact_weight; since phi_p * phi_q = poly_p * poly_q * exp(-u),
@@ -270,64 +269,102 @@ def radial_lg_basis_matrix(n_modes: int, ell: int, w_pump_over_losc: float | Non
 
 def uniform_relaxation_2502_check(kappa_s: float, gamma_down_s: float, B12_s: float, B21_s: float, M_mol: float) -> dict[str, object]:
     """Exact single-mode linearized relaxation oscillation (2x2 matrix) matching
-    the physics of arXiv:2502.14986v2 (PRL 135, 033603, 2025).
-    Rates:
+    arXiv:2502.14986v2 (PRL 135, 033603, 2025) at lambda_c = 570 nm:
       dn/dt = [B21 * M2 - B12 * (M - M2) - kappa] * n + B21 * M2
       dM2/dt = P * (M - M2) - gamma_down * M2 - [B21 * M2 - B12 * (M - M2)] * n
-    At steady state with n_bar >> 1: B21 M2 - B12 (M - M2) ~ kappa - B21 M2 / n_bar,
-    and Jacobian gives lambda^2 + Gamma_rel * lambda + Omega_rel^2 = 0 (EP at Q=1/2)."""
+    with kappa = 7.4e9 s^-1, Gamma_down = 244e6 s^-1, M = 4.4e9, and 570 nm rates
+    B_abs = 491.78 s^-1, B_em = 23332.86 s^-1 (matching paper's 492 Hz, 23.3 kHz).
+    Jacobian gives lambda^2 + Gamma * lambda + omega_0^2 = 0 (EPs at Q = omega_0 / Gamma = 1/2)."""
+    def jac_metrics(nb: float) -> dict[str, float]:
+        M2 = (B12_s * M_mol + kappa_s) * nb / ((B12_s + B21_s) * nb + B21_s)
+        M1 = M_mol - M2
+        P = (gamma_down_s * M2 + kappa_s * nb) / M1
+        J = np.array([
+            [B21_s * M2 - B12_s * M1 - kappa_s, (B12_s + B21_s) * nb + B21_s],
+            [-(B21_s * M2 - B12_s * M1), -(P + gamma_down_s + (B12_s + B21_s) * nb)],
+        ])
+        tr = float(np.trace(J))
+        det = float(np.linalg.det(J))
+        # Damped oscillator: s^2 + Gamma_full*s + omega_0^2 = 0 => Gamma_full = -tr, Gamma_amp = -tr/2, Q = omega_0 / Gamma_full
+        Gamma_full = -tr
+        Gamma_amp = -0.5 * tr
+        omega_0 = math.sqrt(det)
+        Q = omega_0 / Gamma_full
+        disc = tr * tr - 4.0 * det
+        omega_osc = math.sqrt(-disc) / 2.0 if disc < 0 else 0.0
+        # Paper Eqs. (3)-(4) (omits small P term from Eq. (4)):
+        eq3_om0 = math.sqrt((B21_s * (nb + 1.0) + B12_s * nb) * kappa_s + B21_s * M2 * gamma_down_s / nb)
+        eq4_Gam = B21_s * (nb + 1.0) + B12_s * nb + B21_s * M2 / nb + gamma_down_s
+        return {
+            "M2": M2,
+            "P": P,
+            "omega_0": omega_0,
+            "omega_osc": omega_osc,
+            "Gamma_full": Gamma_full,
+            "Gamma_amp": Gamma_amp,
+            "Q": Q,
+            "eq3_om0": eq3_om0,
+            "eq4_Gam": eq4_Gam,
+        }
+
     sweep = []
     n_c_ep = None
     prev_q = None
     prev_n = None
-    for n_bar in [100.0, 300.0, 1000.0, 1500.0, 1790.0, 2000.0, 3000.0, 6000.0, 10000.0, 12000.0]:
-        # Solve steady state M2 = (B12 M + kappa) * n_bar / ((B12 + B21) * (n_bar + 1) - B12)
-        M2 = (B12_s * M_mol + kappa_s) * n_bar / ((B12_s + B21_s) * n_bar + B21_s)
-        M1 = M_mol - M2
-        P = (gamma_down_s * M2 + kappa_s * n_bar) / M1
-        # Exact 2x2 Jacobian
-        J = np.array([
-            [B21_s * M2 - B12_s * M1 - kappa_s, (B12_s + B21_s) * n_bar + B21_s],
-            [-(B21_s * M2 - B12_s * M1), -(P + gamma_down_s + (B12_s + B21_s) * n_bar)],
-        ])
-        tr = float(np.trace(J))
-        det = float(np.linalg.det(J))
-        # Damped oscillator: s^2 - tr*s + det = 0 => Gamma_amp = -tr/2, omega_0 = sqrt(det), Q = sqrt(det)/(-tr)
-        Gamma_amp = -0.5 * tr
-        omega_0 = math.sqrt(det)
-        Q = omega_0 / (-tr)
-        disc = tr * tr - 4.0 * det
-        omega_osc = math.sqrt(-disc) / 2.0 if disc < 0 else 0.0
+    for n_bar in [100.0, 300.0, 1000.0, 1500.0, 1790.0, 2000.0, 3000.0, 6000.0, 9000.0, 10000.0, 12000.0]:
+        jm = jac_metrics(n_bar)
+        Q = jm["Q"]
         sweep.append({
             "n_bar": n_bar,
-            "P_s_inv": P,
-            "M2_over_M": M2 / M_mol,
-            "omega_0_MHz": omega_0 / (2.0 * math.pi * 1.0e6),
-            "omega_osc_MHz": omega_osc / (2.0 * math.pi * 1.0e6),
-            "Gamma_amp_MHz": Gamma_amp / (2.0 * math.pi * 1.0e6),
+            "M2_excited": jm["M2"],
+            "P_s_inv": jm["P"],
+            "M2_over_M": jm["M2"] / M_mol,
+            "omega_0_MHz": jm["omega_0"] / (2.0 * math.pi * 1.0e6),
+            "omega_osc_MHz": jm["omega_osc"] / (2.0 * math.pi * 1.0e6),
+            "Gamma_full_MHz": jm["Gamma_full"] / (2.0 * math.pi * 1.0e6),
+            "Gamma_amp_MHz": jm["Gamma_amp"] / (2.0 * math.pi * 1.0e6),
+            "eq3_omega_0_MHz": jm["eq3_om0"] / (2.0 * math.pi * 1.0e6),
+            "eq4_Gamma_full_MHz": jm["eq4_Gam"] / (2.0 * math.pi * 1.0e6),
             "Q": Q,
             "underdamped": Q > 0.5,
         })
         if prev_q is not None and prev_q < 0.5 <= Q and n_c_ep is None:
-            # Fine bisection for exact exceptional point Q = 1/2
             lo, hi = prev_n, n_bar
-            for _ in range(60):
+            for _ in range(80):
                 mid = 0.5 * (lo + hi)
-                M2m = (B12_s * M_mol + kappa_s) * mid / ((B12_s + B21_s) * mid + B21_s)
-                M1m = M_mol - M2m
-                Pm = (gamma_down_s * M2m + kappa_s * mid) / M1m
-                Jm = np.array([
-                    [B21_s * M2m - B12_s * M1m - kappa_s, (B12_s + B21_s) * mid + B21_s],
-                    [-(B21_s * M2m - B12_s * M1m), -(Pm + gamma_down_s + (B12_s + B21_s) * mid)],
-                ])
-                Qm = math.sqrt(float(np.linalg.det(Jm))) / (-float(np.trace(Jm)))
-                if Qm < 0.5:
+                if jac_metrics(mid)["Q"] < 0.5:
                     lo = mid
                 else:
                     hi = mid
             n_c_ep = 0.5 * (lo + hi)
         prev_q, prev_n = Q, n_bar
-    return {"n_c_EP_Q_half": n_c_ep, "sweep": sweep}
+
+    # Also bisect the upper exceptional point (Q crossing 0.5 downward near n_bar ~ 1.2e6)
+    n_c_ep_upper = None
+    lo, hi = 1.0e5, 1.0e8
+    if jac_metrics(lo)["Q"] > 0.5 > jac_metrics(hi)["Q"]:
+        for _ in range(80):
+            mid = 0.5 * (lo + hi)
+            if jac_metrics(mid)["Q"] > 0.5:
+                lo = mid
+            else:
+                hi = mid
+        n_c_ep_upper = 0.5 * (lo + hi)
+
+    return {
+        "parameters_used": {
+            "lambda_nm": 570.0,
+            "kappa_s_inv": kappa_s,
+            "gamma_down_s_inv": gamma_down_s,
+            "B12_s_inv": B12_s,
+            "B21_s_inv": B21_s,
+            "M_mol": M_mol,
+            "source": "arXiv:2502.14986v2 + Zenodo 10852936 (570 nm row)",
+        },
+        "n_c_EP_Q_half": n_c_ep,
+        "n_c_EP_upper_Q_half": n_c_ep_upper,
+        "sweep": sweep,
+    }
 
 
 def main() -> None:
@@ -493,15 +530,16 @@ def main() -> None:
     damping_margin_570_wp6 = dip_g6_570["damping_s_inv"] / gamma_TO_anti_worst_s
 
     # --- 5. Recovery of uniform ~200 MHz bath-coupled relaxation oscillation (2502.14986v2) ---
-    # From 2502.14986v2 Fig. 3(c) (p. 4): kappa = 2pi * 7.4 GHz, Gamma_down = 2pi * 244 MHz, M = 4.4(3)e9;
-    # Use Bonn 585 nm B12, B21 (note: smaller V_eff than 2502.14986 gives slightly higher omega_0; exact scaling verified).
+    # From 2502.14986v2 (pp. 2, 4): lambda_c = 570 nm, kappa = 7.4e9 s^-1, Gamma_down = 244e6 s^-1,
+    # M = 4.4(3)e9, B_abs = 492 Hz, B_em = 23.3 kHz (matching Zenodo 10852936 570 nm row exactly).
     rel_2502 = uniform_relaxation_2502_check(
-        kappa_s=2.0 * math.pi * 7.4e9,
-        gamma_down_s=2.0 * math.pi * 244.0e6,
-        B12_s=r585["B12_Hz"],
-        B21_s=r585["B21_Hz"],
+        kappa_s=7.4e9,
+        gamma_down_s=244.0e6,
+        B12_s=wr570["B12_Hz"],
+        B21_s=wr570["B21_Hz"],
         M_mol=4.4e9,
     )
+    row_9000 = [x for x in rel_2502["sweep"] if x["n_bar"] == 9000.0][0]
 
     out = {
         "theorem": "Theorem 2 — Microscopic Open-Dissipative Photon-Dye Linear Response",
@@ -544,6 +582,9 @@ def main() -> None:
             "quad_damp_uniform_s_inv": pump_sweep[0]["quadrupole"]["damping_s_inv"],
             "breathing_damp_uniform_s_inv": pump_sweep[0]["breathing"]["damping_s_inv"],
             "n_c_EP_2502": rel_2502["n_c_EP_Q_half"],
+            "n_c_EP_upper_2502": rel_2502["n_c_EP_upper_Q_half"],
+            "omega_0_9000_MHz": row_9000["omega_0_MHz"],
+            "Gamma_full_9000_MHz": row_9000["Gamma_full_MHz"],
             "omega_rel_12000_MHz": [x["omega_osc_MHz"] for x in rel_2502["sweep"] if x["n_bar"] == 12000.0][0],
         },
     }
@@ -553,7 +594,7 @@ def main() -> None:
     print(f"  585 nm n=14 uniform damp (MHz): dip={dip_u_585['damping_MHz']:.3f}, quad={pump_sweep[0]['quadrupole']['damping_MHz']:.3f}, br={pump_sweep[0]['breathing']['damping_MHz']:.3f}")
     print(f"  570 nm n=14 wp=6*losc damp (MHz): dip={dip_g6_570['damping_MHz']:.3f}, quad={pump_sweep_570[2]['quadrupole']['damping_MHz']:.3f}, br={pump_sweep_570[2]['breathing']['damping_MHz']:.3f}")
     print(f"  basis conv (10 vs 14): {max_conv_diff:.3e}; 570nm wp=6 margin over passive TO anti-damping: {damping_margin_570_wp6:.2e}x")
-    print(f"  2502.14986 uniform mode check: n_c_EP={rel_2502['n_c_EP_Q_half']:.1f}, w_osc(12k)={out['cpp_reference']['omega_rel_12000_MHz']:.1f} MHz")
+    print(f"  2502.14986 (570 nm) check: n_c_EP={rel_2502['n_c_EP_Q_half']:.1f}, n_c_EP_upper={rel_2502['n_c_EP_upper_Q_half']:.3e}, w0(9k)={row_9000['omega_0_MHz']:.2f} MHz, Gam(9k)={row_9000['Gamma_full_MHz']:.2f} MHz, M2(9k)={row_9000['M2_excited']:.3e}")
 
 
 if __name__ == "__main__":
